@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="fonts/instrument-sans-latin-navbar.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic-latin-navbar.woff2" as="font" type="font/woff2" crossorigin>
   <title>Your Bag — Rayé | Striped Shirts</title>
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
@@ -1530,75 +1532,20 @@
 
 </style>
   <link rel="stylesheet" href="storefront.css">
+  <script src="storefront-catalog.js"></script>
+  <script src="storefront-data.js"></script>
   <script src="storefront.js"></script>
+  <script src="storefront-templates.js"></script>
+  <script src="storefront-layout.js"></script>
+  <link rel="stylesheet" href="storefront-footer.css">
 </head>
 
 <body>
   <!-- Announcement Bar -->
-  <aside class="announce" role="region" aria-label="Announcement">
-    <p id="announceMsg">Free delivery on orders over Rs. 3,000</p>
-  </aside>
+
 
   <!-- Sticky Navbar -->
-  <header class="navbar">
-    <div class="nav-brand-group">
-      <!-- Mobile Hamburger Button -->
-      <button class="icon-btn mobile-menu-btn" onclick="openMobileMenu()" aria-label="Open mobile menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
-
-      <!-- Brand Mark -->
-      <a href="index.html" class="nav-logo" aria-label="Rayé Home">Rayé</a>
-    </div>
-
-    <!-- Desktop Navigation Links -->
-    <nav class="nav-links" aria-label="Navigation">
-      <a href="shop.html" class="nav-link ">Shop</a>
-      <a href="about.html" class="nav-link ">About</a>
-      <a href="journal.html" class="nav-link ">Journal</a>
-      <a href="help.html" class="nav-link ">Help</a>
-    </nav>
-
-    <div class="nav-actions">
-      <!-- Search Button -->
-      <button class="icon-btn nav-search-btn" onclick="openSearch()" aria-label="Search catalog" title="Search">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <circle cx="11" cy="11" r="7" />
-          <line x1="16.5" y1="16.5" x2="21" y2="21" />
-        </svg>
-      </button>
-
-      <!-- Account & Order Tracking Button -->
-      <a href="account.html" class="icon-btn nav-account-btn " aria-label="Account & orders" title="Account">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <circle cx="12" cy="7" r="4" />
-          <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
-        </svg>
-      </a>
-
-      <!-- Wishlist / Saved Shirts Page Link with Dynamic Badge -->
-      <a href="wishlist.html" class="icon-btn " aria-label="Saved shirts" title="Saved shirts" id="wishlistNavBtn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </svg>
-        <span id="wishlistBadge" class="nav-badge" style="display: none;">0</span>
-      </a>
-
-      <!-- Dynamic Bag Pill Button -->
-      <a href="cart.html" id="bagBtn" class="bag-pill-btn active" aria-label="Shopping bag" title="Shopping Bag">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <path d="M16 10a4 4 0 01-8 0" />
-        </svg>
-        <span id="bagCount">Bag (0)</span>
-      </a>
-    </div>
-  </header>
+  <script>RayeLayout.header(document.currentScript)</script>
 
   <!-- Cart Content -->
   <main class="page-cart">
@@ -1608,12 +1555,14 @@
       <span>Bag</span>
     </nav>
 
-    <h1 class="cart-title">Your <em>bag.</em></h1>
+    <h1 data-raye-title class="cart-title">Your <em>bag.</em></h1>
 
     <div id="cartView">
       <!-- Populated dynamically via JS -->
     </div>
   </main>
+
+  <script>RayeLayout.footer(document.currentScript)</script>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast"></div>
@@ -1624,7 +1573,6 @@
     // // ponytail: LocalStorage synced state, zero external dependencies
     // ========================================================================
     const FREE_SHIP_THRESHOLD = RayeStore.freeDeliveryThreshold;
-    const PROMO_CODES = RayeStore.promos;
 
     // Normalizer for IDs
 
@@ -1645,10 +1593,11 @@
 
     let activePromo = localStorage.getItem('raye_promo') || null;
 
-    function saveCart() {
+    function saveCart(animateItems = false) {
       localStorage.setItem('raye_cart', JSON.stringify(cart));
       updateNavBadges();
-      renderCart();
+      if (animateItems) RayeMotion.list(document.getElementById('cartView'), () => renderCart());
+      else renderCart();
     }
 
     function showToast(msg) {
@@ -1658,13 +1607,7 @@
       setTimeout(() => t.classList.remove('show'), 2400);
     }
 
-    function updateNavBadges() {
-      const bagTotal = cart.reduce((acc, item) => acc + (item.qty || 1), 0);
-      document.getElementById('navBagCount').textContent = bagTotal;
-
-      let wish = []; try { wish = JSON.parse(localStorage.getItem('raye_wishlist') || '[]'); } catch(e) { wish = []; }
-      document.getElementById('navWishCount').textContent = wish.length;
-    }
+    function updateNavBadges() { RayeLayout.updateBadges(); }
 
     function updateQty(idx, delta) {
       if (!cart[idx]) return;
@@ -1676,7 +1619,10 @@
       if (!cart[idx]) return;
       const name = cart[idx].name;
       cart.splice(idx, 1);
-      saveCart();
+      saveCart(true);
+      const buttons = document.querySelectorAll('#cartView .line-del-btn');
+      (buttons[Math.min(idx, buttons.length - 1)] ?? document.querySelector('#cartView .btn-empty-shop'))
+        ?.focus({ preventScroll: true });
       showToast(`Removed ${name}`);
     }
 
@@ -1688,13 +1634,13 @@
         showToast('Please enter a promo code');
         return;
       }
-      if (PROMO_CODES[code]) {
+      if (RayeData.promo(code)) {
         activePromo = code;
         localStorage.setItem('raye_promo', code);
-        showToast(`Promo applied: ${PROMO_CODES[code].label}`);
-        renderCart();
+        showToast(`Promo applied: ${RayeData.promo(code).label}`);
+        renderCart(true);
       } else {
-        showToast('Invalid promo code. Try RAYE10');
+        showToast('That promo code is inactive or invalid.');
       }
     }
 
@@ -1702,7 +1648,8 @@
       activePromo = null;
       localStorage.removeItem('raye_promo');
       showToast('Promo code removed');
-      renderCart();
+      renderCart(true);
+      document.getElementById('promoInput')?.focus({ preventScroll: true });
     }
 
     
@@ -1733,11 +1680,18 @@
     'tangerine-candy': { img: 'images/shirt-sunday.jpg' }
   };
 
-    function renderCart() {
+    function renderCart(animatePromo = false) {
       const container = document.getElementById('cartView');
+      const useMotion = animatePromo && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const previousDiscount = useMotion && container.querySelector('.discount-row');
+      const previousDelivery = useMotion && container.querySelector('.delivery-row dd')?.textContent;
+      const previousHeight = previousDiscount && previousDiscount.getBoundingClientRect().height;
+      const previousStyle = previousDiscount && getComputedStyle(previousDiscount);
+      const previousMargin = previousStyle?.marginTop;
+      const previousOpacity = previousStyle?.opacity;
       if (cart.length === 0) {
         container.innerHTML = `
-          <div class="empty-state">
+          <div class="empty-state" data-motion-key="empty-bag">
             <div class="empty-icon">👜</div>
             <h2>Your bag is empty</h2>
             <p>Nothing in here yet. The stripes are waiting.</p>
@@ -1747,13 +1701,19 @@
         return;
       }
 
+      cart = RayeData.refreshCart(cart);
+      const offer = RayeData.promo(activePromo);
+      if (activePromo && !offer) {
+        activePromo = null;
+        localStorage.removeItem('raye_promo');
+      }
       const { subtotal, discount, shipping, total } = RayeStore.totals(cart, activePromo);
-      const freeLeft = activePromo === 'SALTAIR' ? 0 : Math.max(0, FREE_SHIP_THRESHOLD - subtotal);
+      const freeLeft = offer?.kind === 'ship' ? 0 : Math.max(0, FREE_SHIP_THRESHOLD - subtotal);
       const freePct = freeLeft === 0 ? 100 : subtotal / FREE_SHIP_THRESHOLD * 100;
 
       container.innerHTML = `
         <!-- Free Shipping Meter -->
-        <div class="freeship-card">
+        <div class="freeship-card" data-motion-key="shipping-progress">
           <div class="freeship-msg">
             ${freeLeft > 0 
               ? `<span>You’re <strong>Rs. ${freeLeft.toLocaleString('en-PK')}</strong> away from free delivery.</span>` 
@@ -1769,7 +1729,7 @@
           <div>
             <ul class="cart-lines">
               ${cart.map((item, idx) => `
-                <li class="cart-line">
+                <li class="cart-line" data-motion-key="item-${encodeURIComponent(item.slug || item.id)}-${encodeURIComponent(item.size || 'M')}">
                   <a href="product.html?slug=${item.slug || 'sunday'}" class="line-img" style="border-radius: 8px; overflow: hidden; display: block; border: 1.5px solid var(--ink); background: var(--paper);">
                     <img src="${(PRODUCT_IMG_MAP[item.slug]?.img) || 'images/shirt-sunday.jpg'}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
                   </a>
@@ -1798,7 +1758,7 @@
 
           <!-- Summary Aside -->
           <aside>
-            <div class="summary-card">
+            <div class="summary-card" data-motion-key="bag-summary">
               <h2>Order summary</h2>
 
               <dl class="summary-dl">
@@ -1814,7 +1774,7 @@
                   </div>
                 ` : ''}
 
-                <div>
+                <div class="delivery-row">
                   <dt>Delivery</dt>
                   <dd>${shipping === 0 ? 'Free' : 'Rs. ' + shipping}</dd>
                 </div>
@@ -1829,13 +1789,13 @@
               <div class="promo-section">
                 ${activePromo ? `
                   <div class="promo-active-badge">
-                    <span>🏷️ <strong>${activePromo}</strong> (${PROMO_CODES[activePromo].label})</span>
+                    <span>🏷️ <strong>${activePromo}</strong> (${discount > 0 ? `Rs. ${discount.toLocaleString('en-PK')} off` : 'Free delivery'})</span>
                     <button onclick="removePromo()">Remove</button>
                   </div>
                 ` : `
                   <label class="promo-label" for="promoInput">Discount code</label>
                   <div class="promo-row">
-                    <input type="text" id="promoInput" class="promo-input" placeholder="e.g. RAYE10">
+                    <input type="text" id="promoInput" class="promo-input" placeholder="Enter code">
                     <button class="promo-btn" onclick="applyPromo()">Apply</button>
                   </div>
                 `}
@@ -1853,114 +1813,41 @@
           </aside>
         </div>
       `;
+
+      if (useMotion) {
+        const row = container.querySelector('.discount-row');
+        const delivery = container.querySelector('.delivery-row');
+        const timing = { duration: 260, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' };
+        const gap = parseFloat(getComputedStyle(delivery.parentElement).rowGap) || 0;
+        const collapsed = { height: '0px', marginTop: `${-gap}px`, opacity: 0, overflow: 'hidden' };
+        if (row && !previousDiscount) {
+          row.animate([collapsed, {
+            height: `${row.offsetHeight}px`, marginTop: '0px', opacity: 1, overflow: 'hidden'
+          }], timing);
+        } else if (!row && previousDiscount) {
+          previousDiscount.getAnimations().forEach(animation => animation.cancel());
+          previousDiscount.setAttribute('aria-hidden', 'true');
+          delivery.before(previousDiscount);
+          const exit = previousDiscount.animate([{
+            height: `${previousHeight}px`, marginTop: previousMargin, opacity: previousOpacity, overflow: 'hidden'
+          }, collapsed], { ...timing, fill: 'forwards' });
+          exit.onfinish = () => previousDiscount.remove();
+        } else if (previousDelivery !== delivery.querySelector('dd').textContent) {
+          delivery.querySelector('dd').animate([
+            { opacity: 0, transform: 'translateY(-4px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], timing);
+        }
+      }
     }
 
     // Initialize
     updateNavBadges();
     renderCart();
 
-    // Rotating announcement ticker
-    const ANNOUNCEMENTS = [
-      'Free delivery on orders over Rs. 3,000',
-      'Cash on delivery across Pakistan',
-      'Use RAYE10 for 10% off your first order'
-    ];
-    let announceIdx = 0;
-    setInterval(() => {
-      announceIdx = (announceIdx + 1) % ANNOUNCEMENTS.length;
-      document.getElementById('announceMsg').textContent = ANNOUNCEMENTS[announceIdx];
-    }, 4000);
+    RayeData.onChange(() => renderCart());
   </script>
 
-  <script>
-  // Page Transition & Smooth Text Fade-In on Page Change
-  (function() {
-    
-        // RAYÉ SIGNATURE MASKED TEXT REVEAL ("Line where text comes out")
-    function initMaskedTextReveal() {
-      // 1. Tag-safe word wrapper that never corrupts HTML elements or attributes
-      var targets = document.querySelectorAll('[data-title]');
-      targets.forEach(function(el) {
-        if (!el.querySelector('.w') && el.textContent.trim().length > 0) {
-          el.innerHTML = el.innerHTML.replace(/(<[^>]+>)|([^\s<]+)/g, function(match, tag, word) {
-            if (tag) return tag; // preserve existing HTML tags and styles intact
-            return '<span class="w"><span class="w__i">' + word + '</span></span>';
-          });
-        }
-      });
-
-      // 2. Set staggered transition delay on each word
-      document.querySelectorAll('[data-title], .title, .hero-headline').forEach(function(title) {
-        var words = title.querySelectorAll('.w__i');
-        words.forEach(function(w, i) {
-          w.style.transitionDelay = (i * 0.065) + 's';
-        });
-      });
-
-      // 3. Reveal elements in viewport via IntersectionObserver
-      if ('IntersectionObserver' in window) {
-        var revealObserver = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed');
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-
-        document.querySelectorAll('[data-title], .title, [data-reveal]').forEach(function(el) {
-          if (!el.closest('.hero-container') && !el.closest('.hero-left')) {
-            revealObserver.observe(el);
-          } else {
-            el.classList.add('is-revealed');
-          }
-        });
-      } else {
-        document.querySelectorAll('[data-title], .title, [data-reveal]').forEach(function(el) {
-          el.classList.add('is-revealed');
-        });
-      }
-    }
-
-    function initTransitions() {
-      initMaskedTextReveal();
-      document.body.classList.remove('page-transitioning');
-      document.querySelectorAll('a[href]').forEach(function(link) {
-        link.addEventListener('click', function(e) {
-          var href = link.getAttribute('href');
-          if (
-            href &&
-            !href.startsWith('#') &&
-            !href.startsWith('mailto:') &&
-            !href.startsWith('tel:') &&
-            !href.startsWith('javascript:') &&
-            !href.startsWith('http') &&
-            !link.hasAttribute('target') &&
-            !e.ctrlKey && !e.metaKey && !e.shiftKey
-          ) {
-            e.preventDefault();
-            document.body.classList.add('page-transitioning');
-            setTimeout(function() {
-              window.location.href = href;
-            }, 280);
-          }
-        });
-      });
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initTransitions);
-    } else {
-      initTransitions();
-    }
-
-    window.addEventListener('pageshow', function(e) {
-      if (e.persisted) {
-        document.body.classList.remove('page-transitioning');
-      }
-    });
-  })();
-  </script>
 
   <!-- Mobile Navigation Drawer -->
   <div id="mobileMenuBackdrop" class="drawer-backdrop" onclick="handleBackdropClick(event, 'mobileMenuBackdrop')" role="dialog" aria-modal="true" aria-label="Navigation menu">
@@ -1973,7 +1860,7 @@
       <nav style="display: flex; flex-direction: column; overflow-y: auto;">
         <a href="#search" class="mobile-nav-link" onclick="event.preventDefault(); closeMobileMenu(); openSearch()">Search shirts</a>
         <a href="shop.html" class="mobile-nav-link" onclick="closeMobileMenu()">
-          <span>The Shop (12 Shirts)</span>
+          <span>The Shop</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
         <a href="shop.html?badge=new" class="mobile-nav-link" onclick="closeMobileMenu()">

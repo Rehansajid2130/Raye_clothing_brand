@@ -189,29 +189,17 @@ raye-store-spec/
 
 ## 🚀 Quick Start Guide
 
-### Option A: Instant Browser Preview (Zero Install)
-Double-click any HTML file (e.g. [`index.html`](./index.html)) or open it directly in Google Chrome, Edge, Safari, or Firefox:
-```bash
-# macOS / Linux
-open index.html
+### Storefront preview
 
-# Windows PowerShell
-Start-Process index.html
-```
-All cart items, wishlist saves, and orders automatically persist across tabs using browser `localStorage`.
+Run `npm run dev` with Node.js 22 and open `http://127.0.0.1:3000`. The basket and saved shirts are stored in the browser. Open the storefront and admin using the same URL and port to see preview changes across tabs.
 
-### Option B: Next.js 15 Implementation
-To build or deploy the full React/TypeScript web app:
-```bash
-# 1. Install dependencies
-npm install
+### Shared storefront and admin
 
-# 2. Run the development server
-npm run dev
+Set `RAYE_ADMIN_TOKEN` in the server environment and restart the app. Open `/admin.html` and enter that token in **Shared store connection**. The service shares product prices, stock by size, promotions, enabled payment options, orders, and fulfillment status across browsers. Keep the token in the server environment and use HTTPS when publishing the service.
 
-# 3. Open in your browser
-# http://localhost:3000
-```
+For hosting, run `npm start` as a single Node server, set `HOST` and `PORT` for the host, and point `RAYE_DATA_FILE` at a file on a persistent volume outside the public directory. A static deployment runs in browser preview mode. Preview orders and settings stay with the browser that created them.
+
+The reusable Shop navbar and landing-page footer are in [`storefront-templates.js`](./storefront-templates.js). [`storefront-layout.js`](./storefront-layout.js) mounts them and handles search, the mobile menu, and page navigation.
 
 ---
 

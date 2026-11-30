@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="fonts/instrument-sans-latin-navbar.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic-latin-navbar.woff2" as="font" type="font/woff2" crossorigin>
   <title>Help Centre — Rayé | Striped Shirts</title>
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
@@ -342,6 +344,12 @@
       transition: box-shadow 0.15s;
     }
     .faq-question {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
       padding: 20px 24px;
       font-size: 17px;
       font-weight: 800;
@@ -1110,75 +1118,20 @@
 
 </style>
   <link rel="stylesheet" href="storefront.css">
+  <script src="storefront-catalog.js"></script>
+  <script src="storefront-data.js"></script>
   <script src="storefront.js"></script>
+  <script src="storefront-templates.js"></script>
+  <script src="storefront-layout.js"></script>
+  <link rel="stylesheet" href="storefront-footer.css">
 </head>
 
 <body>
   <!-- Announcement Bar -->
-  <aside class="announce" role="region" aria-label="Announcement">
-    <p>Free delivery on orders over Rs. 3,000 across Pakistan</p>
-  </aside>
+
 
   <!-- Sticky Navbar -->
-  <header class="navbar">
-    <div class="nav-brand-group">
-      <!-- Mobile Hamburger Button -->
-      <button class="icon-btn mobile-menu-btn" onclick="openMobileMenu()" aria-label="Open mobile menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
-
-      <!-- Brand Mark -->
-      <a href="index.html" class="nav-logo" aria-label="Rayé Home">Rayé</a>
-    </div>
-
-    <!-- Desktop Navigation Links -->
-    <nav class="nav-links" aria-label="Navigation">
-      <a href="shop.html" class="nav-link ">Shop</a>
-      <a href="about.html" class="nav-link ">About</a>
-      <a href="journal.html" class="nav-link ">Journal</a>
-      <a href="help.html" class="nav-link active">Help</a>
-    </nav>
-
-    <div class="nav-actions">
-      <!-- Search Button -->
-      <button class="icon-btn nav-search-btn" onclick="openSearch()" aria-label="Search catalog" title="Search">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <circle cx="11" cy="11" r="7" />
-          <line x1="16.5" y1="16.5" x2="21" y2="21" />
-        </svg>
-      </button>
-
-      <!-- Account & Order Tracking Button -->
-      <a href="account.html" class="icon-btn nav-account-btn " aria-label="Account & orders" title="Account">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <circle cx="12" cy="7" r="4" />
-          <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
-        </svg>
-      </a>
-
-      <!-- Wishlist / Saved Shirts Page Link with Dynamic Badge -->
-      <a href="wishlist.html" class="icon-btn " aria-label="Saved shirts" title="Saved shirts" id="wishlistNavBtn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </svg>
-        <span id="wishlistBadge" class="nav-badge" style="display: none;">0</span>
-      </a>
-
-      <!-- Dynamic Bag Pill Button -->
-      <a href="cart.html" id="bagBtn" class="bag-pill-btn " aria-label="Shopping bag" title="Shopping Bag">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <path d="M16 10a4 4 0 01-8 0" />
-        </svg>
-        <span id="bagCount">Bag (0)</span>
-      </a>
-    </div>
-  </header>
+  <script>RayeLayout.header(document.currentScript)</script>
 
   <!-- Main Content -->
   <main class="help-wrap">
@@ -1189,7 +1142,7 @@
     </nav>
 
     <span class="eyebrow">Help Centre</span>
-    <h1 class="help-title">How can we <em>help?</em></h1>
+    <h1 data-raye-title class="help-title">How can we <em>help?</em></h1>
 
     <!-- Tabs Header -->
     <div class="help-tabs">
@@ -1203,61 +1156,61 @@
     <div id="tab-faq" class="tab-pane">
       <div class="faq-list">
         <div class="faq-item open">
-          <div class="faq-question" onclick="toggleFaq(this)">
+          <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-answer-1" onclick="toggleFaq(this)">
             <span>How do Rayé shirts fit?</span>
             <span class="toggle-glyph">+</span>
-          </div>
-          <div class="faq-answer">
+          </button>
+            <div id="faq-answer-1" class="faq-answer">
             Short sleeve shirts are relaxed and boxy, long sleeve shirts are regular, and oversized shirts are cut a full size roomy. If you’re between sizes, size down for a cleaner look.
           </div>
         </div>
 
         <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-2" onclick="toggleFaq(this)">
             <span>Will my shirt shrink in the wash?</span>
             <span class="toggle-glyph">+</span>
-          </div>
-          <div class="faq-answer">
+          </button>
+            <div id="faq-answer-2" class="faq-answer">
             Every bolt is pre-washed before it is cut, so the shirt is already the size it will stay. Wash cold, hang to dry, and it won’t move or shrink.
           </div>
         </div>
 
         <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-3" onclick="toggleFaq(this)">
             <span>How long does delivery take?</span>
             <span class="toggle-glyph">+</span>
-          </div>
-          <div class="faq-answer">
+          </button>
+            <div id="faq-answer-3" class="faq-answer">
             Lahore & Karachi take 1–2 working days; nationwide delivery across Pakistan takes 3–5 working days. Express delivery in Lahore & Karachi arrives the next day before 8 pm.
           </div>
         </div>
 
         <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-4" onclick="toggleFaq(this)">
             <span>Can I pay cash on delivery (COD)?</span>
             <span class="toggle-glyph">+</span>
-          </div>
-          <div class="faq-answer">
+          </button>
+            <div id="faq-answer-4" class="faq-answer">
             Yes, anywhere across Pakistan. You can also pay via JazzCash, Easypaisa, Raast or card at checkout.
           </div>
         </div>
 
         <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-5" onclick="toggleFaq(this)">
             <span>What is your return policy?</span>
             <span class="toggle-glyph">+</span>
-          </div>
-          <div class="faq-answer">
+          </button>
+            <div id="faq-answer-5" class="faq-answer">
             Unworn shirts with tags can be returned or exchanged within 14 days. Exchanges for a different size are free, and we collect from your doorstep in Lahore & Karachi.
           </div>
         </div>
 
         <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
+          <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-6" onclick="toggleFaq(this)">
             <span>Do limited drops come back?</span>
             <span class="toggle-glyph">+</span>
-          </div>
-          <div class="faq-answer">
+          </button>
+            <div id="faq-answer-6" class="faq-answer">
             No. Each drop is one small batch of yarn, and when it sells out we move on to the next stripe.
           </div>
         </div>
@@ -1267,7 +1220,7 @@
     <!-- Tab 2: Shipping & Returns -->
     <div id="tab-shipping" class="tab-pane" style="display: none;">
       <div class="shipping-card">
-        <h2>Delivery timelines & fees</h2>
+        <h2 data-raye-title>Delivery timelines & fees</h2>
         <table class="rates-table">
           <thead>
             <tr>
@@ -1305,7 +1258,7 @@
     <!-- Tab 3: Size Guide -->
     <div id="tab-sizes" class="tab-pane" style="display: none;">
       <div class="shipping-card">
-        <h2>Garment measurement chart (cm)</h2>
+        <h2 data-raye-title>Garment measurement chart (cm)</h2>
         <p style="font-size: 14px; color: var(--ink-2); margin-bottom: 20px;">
           All measurements are taken with the shirt laid flat. Our cuts include a signature 14cm relaxed summer ease.
         </p>
@@ -1335,7 +1288,7 @@
     <!-- Tab 4: Contact Us -->
     <div id="tab-contact" class="tab-pane" style="display: none;">
       <div class="contact-card">
-        <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 12px;">Get in touch</h2>
+        <h2 data-raye-title style="font-size: 22px; font-weight: 800; margin-bottom: 12px;">Get in touch</h2>
         <p style="font-size: 14px; color: var(--ink-2); margin-bottom: 24px;">
           Have a question about a drop, order status, or sizing? Drop us a note below or reach us directly at <strong style="color: var(--teal);">hello@raye.example</strong>.
         </p>
@@ -1359,14 +1312,19 @@
     </div>
   </main>
 
+  <script>RayeLayout.footer(document.currentScript)</script>
+
   <script>
     function switchTab(tabId, btn) {
-      document.querySelectorAll('.tab-pane').forEach(el => el.style.display = 'none');
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-
       const target = document.getElementById('tab-' + tabId);
-      if (target) target.style.display = 'block';
-      if (btn) btn.classList.add('active');
+      if (!target || btn?.getAttribute('aria-pressed') === 'true') return;
+      document.querySelectorAll('.tab-pane').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(button => {
+        button.classList.toggle('active', button === btn);
+        button.setAttribute('aria-pressed', String(button === btn));
+      });
+      target.style.display = 'block';
+      RayeMotion.enter(target);
     }
 
     function openLinkedTab() {
@@ -1380,99 +1338,12 @@
 
     function toggleFaq(el) {
       const parent = el.closest('.faq-item');
-      parent.classList.toggle('open');
+      const open = el.getAttribute('aria-expanded') !== 'true';
+      el.setAttribute('aria-expanded', String(open));
+      RayeMotion.disclose(parent.querySelector('.faq-answer'), open, visible => parent.classList.toggle('open', visible));
     }
   </script>
 
-  <script>
-  // Page Transition & Smooth Text Fade-In on Page Change
-  (function() {
-    
-        // RAYÉ SIGNATURE MASKED TEXT REVEAL ("Line where text comes out")
-    function initMaskedTextReveal() {
-      // 1. Tag-safe word wrapper that never corrupts HTML elements or attributes
-      var targets = document.querySelectorAll('[data-title]');
-      targets.forEach(function(el) {
-        if (!el.querySelector('.w') && el.textContent.trim().length > 0) {
-          el.innerHTML = el.innerHTML.replace(/(<[^>]+>)|([^\s<]+)/g, function(match, tag, word) {
-            if (tag) return tag; // preserve existing HTML tags and styles intact
-            return '<span class="w"><span class="w__i">' + word + '</span></span>';
-          });
-        }
-      });
-
-      // 2. Set staggered transition delay on each word
-      document.querySelectorAll('[data-title], .title, .hero-headline').forEach(function(title) {
-        var words = title.querySelectorAll('.w__i');
-        words.forEach(function(w, i) {
-          w.style.transitionDelay = (i * 0.065) + 's';
-        });
-      });
-
-      // 3. Reveal elements in viewport via IntersectionObserver
-      if ('IntersectionObserver' in window) {
-        var revealObserver = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed');
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-
-        document.querySelectorAll('[data-title], .title, [data-reveal]').forEach(function(el) {
-          if (!el.closest('.hero-container') && !el.closest('.hero-left')) {
-            revealObserver.observe(el);
-          } else {
-            el.classList.add('is-revealed');
-          }
-        });
-      } else {
-        document.querySelectorAll('[data-title], .title, [data-reveal]').forEach(function(el) {
-          el.classList.add('is-revealed');
-        });
-      }
-    }
-
-    function initTransitions() {
-      initMaskedTextReveal();
-      document.body.classList.remove('page-transitioning');
-      document.querySelectorAll('a[href]').forEach(function(link) {
-        link.addEventListener('click', function(e) {
-          var href = link.getAttribute('href');
-          if (
-            href &&
-            !href.startsWith('#') &&
-            !href.startsWith('mailto:') &&
-            !href.startsWith('tel:') &&
-            !href.startsWith('javascript:') &&
-            !href.startsWith('http') &&
-            !link.hasAttribute('target') &&
-            !e.ctrlKey && !e.metaKey && !e.shiftKey
-          ) {
-            e.preventDefault();
-            document.body.classList.add('page-transitioning');
-            setTimeout(function() {
-              window.location.href = href;
-            }, 280);
-          }
-        });
-      });
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initTransitions);
-    } else {
-      initTransitions();
-    }
-
-    window.addEventListener('pageshow', function(e) {
-      if (e.persisted) {
-        document.body.classList.remove('page-transitioning');
-      }
-    });
-  })();
-  </script>
 
   <!-- Mobile Navigation Drawer -->
   <div id="mobileMenuBackdrop" class="drawer-backdrop" onclick="handleBackdropClick(event, 'mobileMenuBackdrop')" role="dialog" aria-modal="true" aria-label="Navigation menu">
@@ -1485,7 +1356,7 @@
       <nav style="display: flex; flex-direction: column; overflow-y: auto;">
         <a href="#search" class="mobile-nav-link" onclick="event.preventDefault(); closeMobileMenu(); openSearch()">Search shirts</a>
         <a href="shop.html" class="mobile-nav-link" onclick="closeMobileMenu()">
-          <span>The Shop (12 Shirts)</span>
+          <span>The Shop</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
         <a href="shop.html?badge=new" class="mobile-nav-link" onclick="closeMobileMenu()">

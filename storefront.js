@@ -29,20 +29,116 @@ const RayeStore = (() => {
 
   const deliveryFees = { lahore: 80, outside: 150, express: 250 };
   const freeDeliveryThreshold = 3000;
-  const promos = {
-    RAYE10: { label: '10% off' },
-    SALTAIR: { label: 'Free delivery' }
-  };
-
   function totals(cart, promo, delivery = 'lahore') {
     const subtotal = cart.reduce((sum, item) => sum + item.price * (item.qty || 1), 0);
-    const discount = promo === 'RAYE10' ? Math.round(subtotal * 0.1) : 0;
+    const offer = RayeData.promo(promo);
+    const discount = offer?.kind === 'pct' ? Math.round(subtotal * offer.value / 100) : 0;
     const qualifiesForFreeDelivery = delivery !== 'express' && subtotal >= freeDeliveryThreshold;
-    const shipping = qualifiesForFreeDelivery || promo === 'SALTAIR' ? 0 : deliveryFees[delivery];
+    const shipping = qualifiesForFreeDelivery || offer?.kind === 'ship' ? 0 : deliveryFees[delivery];
     return { subtotal, discount, shipping, total: subtotal - discount + shipping };
   }
 
-  return { addToCart, productSlug, totals, freeDeliveryThreshold, promos };
+  return { addToCart, productSlug, totals, freeDeliveryThreshold };
+})();
+
+const RayeMotion = (() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const ease = 'cubic-bezier(0.2, 0.7, 0.3, 1)';
+  const disclosures = new WeakMap();
+  const emphasis = new WeakMap();
+
+  function enter(element, distance = 5) {
+    if (!element || reduced.matches) return;
+    emphasis.get(element)?.cancel();
+    const animation = element.animate([
+      { opacity: 0, translate: `0 ${distance}px` },
+      { opacity: 1, translate: 'none' }
+    ], { duration: 200, easing: ease });
+    emphasis.set(element, animation);
+  }
+
+  function updateText(element, content) {
+    if (element.textContent === content) return;
+    const hadValue = Boolean(element.textContent.trim());
+    element.textContent = content;
+    if (hadValue) enter(element, 3);
+  }
+
+  function list(root, update) {
+    if (!root || reduced.matches) {
+      update();
+      return;
+    }
+    const previous = new Map([...root.querySelectorAll('[data-motion-key]')].map(element =>
+      [element.dataset.motionKey, { element, rect: element.getBoundingClientRect() }]));
+    update();
+    for (const element of root.querySelectorAll('[data-motion-key]')) {
+      const old = previous.get(element.dataset.motionKey);
+      if (!old) {
+        enter(element);
+        continue;
+      }
+      previous.delete(element.dataset.motionKey);
+      const now = element.getBoundingClientRect();
+      const x = old.rect.left - now.left;
+      const y = old.rect.top - now.top;
+      if (Math.abs(x) + Math.abs(y) > 1) {
+        element.animate({ translate: [`${x}px ${y}px`, 'none'] }, { duration: 240, easing: ease });
+      }
+    }
+    for (const { element, rect } of previous.values()) {
+      if (!rect.height || rect.bottom < 0 || rect.top > document.documentElement.clientHeight) continue;
+      const ghost = element.cloneNode(true);
+      ghost.removeAttribute('id');
+      ghost.querySelectorAll('[id]').forEach(child => child.removeAttribute('id'));
+      ghost.inert = true;
+      ghost.setAttribute('aria-hidden', 'true');
+      Object.assign(ghost.style, {
+        position: 'fixed', top: `${rect.top}px`, left: `${rect.left}px`, width: `${rect.width}px`,
+        height: `${rect.height}px`, margin: '0', boxSizing: 'border-box',
+        pointerEvents: 'none', zIndex: 40, overflow: 'hidden'
+      });
+      document.body.append(ghost);
+      const animation = ghost.animate([
+        { opacity: 1, clipPath: 'inset(0)' },
+        { opacity: 0, clipPath: 'inset(0 0 100% 0)' }
+      ], { duration: 180, easing: ease, fill: 'forwards' });
+      animation.onfinish = animation.oncancel = () => ghost.remove();
+    }
+  }
+
+  function disclose(panel, open, setVisible) {
+    const dimensions = () => {
+      const style = getComputedStyle(panel);
+      return {
+        height: `${panel.getBoundingClientRect().height}px`,
+        paddingTop: style.paddingTop, paddingBottom: style.paddingBottom,
+        borderTopWidth: style.borderTopWidth, borderBottomWidth: style.borderBottomWidth,
+        marginTop: style.marginTop, marginBottom: style.marginBottom, opacity: style.opacity
+      };
+    };
+    const previous = dimensions();
+    disclosures.get(panel)?.cancel();
+    panel.inert = !open;
+    if (reduced.matches || (!open && !parseFloat(previous.height))) {
+      setVisible(open);
+      return;
+    }
+    if (open) setVisible(true);
+    const collapsed = Object.fromEntries(Object.keys(previous).map(key => [key, key === 'opacity' ? 0 : '0px']));
+    const from = parseFloat(previous.height) ? previous : collapsed;
+    const animation = panel.animate([from, open ? dimensions() : collapsed].map(frame => ({
+      ...frame, overflow: 'hidden', boxSizing: 'border-box'
+    })), { duration: 230, easing: ease, fill: 'both' });
+    disclosures.set(panel, animation);
+    animation.onfinish = () => {
+      if (!open) setVisible(false);
+      animation.cancel();
+      disclosures.delete(panel);
+    };
+  }
+
+  return { enter, updateText, list, disclose };
 })();
 
 document.addEventListener('DOMContentLoaded', () => {

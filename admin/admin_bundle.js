@@ -8230,11 +8230,10 @@ Error generating stack: ` + e17.message + `
   var b = (e15) => y.find((t2) => t2.slug === e15);
   var E = [{ img: d.weekend, title: `Weekend picnic`, body: `Picnic plans, maximum stripe energy.`, href: `#/product/butter` }, { img: d.studio, title: `Studio, but easy`, body: `Calls at ten, lunch outside at one.`, href: `#/product/harbour` }, { img: d.dockside, title: `Dockside`, body: `Golden hour, salt in the air.`, href: `#/product/clay` }];
   var O = [{ quote: `Bought the Sunday Stripe for a wedding and got asked about it all night.`, name: `Tahsin R.`, via: `Instagram`, img: u(`avatar-1.jpg`, 13, 240, 240) }, { quote: `Finally a linen shirt that doesn\u2019t look like a crumpled napkin by lunch.`, name: `Maliha K.`, via: `Google`, img: u(`avatar-2.jpg`, 14, 240, 240) }, { quote: `The colours are even better in person. I now own four. Send help.`, name: `Arif H.`, via: `TikTok`, img: u(`avatar-3.jpg`, 15, 240, 240) }];
-  var te = [`Free delivery on orders over \u09F33,000`, `Cash on delivery across Bangladesh`, `Use RAYE10 for 10% off your first order`];
   var ne = (/* @__PURE__ */ new Date(`2026-11-21T18:00:00+06:00`)).getTime();
   var re = 3e3;
-  var ie = [{ id: `dhaka`, label: `Inside Dhaka`, note: `1\u20132 working days`, fee: 80 }, { id: `outside`, label: `Outside Dhaka`, note: `3\u20135 working days`, fee: 150 }, { id: `express`, label: `Express, Dhaka`, note: `Next day before 8 pm`, fee: 250 }];
-  var ae = [{ id: `cod`, label: `Cash on delivery`, note: `Pay when it arrives` }, { id: `bkash`, label: `bKash`, note: `You\u2019ll get a payment request` }, { id: `nagad`, label: `Nagad`, note: `You\u2019ll get a payment request` }, { id: `card`, label: `Card`, note: `Visa, Mastercard, Amex` }];
+  var ie = [{ id: `dhaka`, label: `Lahore / Karachi`, note: `1\u20132 working days`, fee: 80 }, { id: `outside`, label: `All Across Pakistan`, note: `3\u20135 working days`, fee: 150 }, { id: `express`, label: `Express, Lahore / Karachi`, note: `Next day before 8 pm`, fee: 250 }];
+  var ae = [{ id: `cod`, label: `Cash on delivery`, note: `Pay when it arrives` }, { id: `bkash`, label: `JazzCash`, note: `You\u2019ll get a payment request` }, { id: `nagad`, label: `Easypaisa`, note: `You\u2019ll get a payment request` }, { id: `card`, label: `Card`, note: `Visa, Mastercard, Amex` }];
   var oe = { RAYE10: { kind: `pct`, value: 10, label: `10% off` }, SALTAIR: { kind: `ship`, value: 0, label: `Free delivery` } };
   var ce = [{ slug: `stripes-in-35-degrees`, title: `How to wear stripes in 35\xB0C`, tag: `Style notes`, date: `18 Oct 2026`, read: 4, dek: `Three rules for looking sharp when the city is melting.`, cover: u(`journal-heat.jpg`, 38, 1600, 1200), body: [`Dhaka in May does not care about your plans. The trick to looking put-together in real heat is not wearing less; it is wearing the right thing, loosely.`, `Rule one: choose cotton-linen over pure cotton. Linen lets air through and dries fast, and the cotton keeps it from creasing into a paper bag by noon.`, `Rule two: go a size relaxed, not a size up. A boxy cut leaves a gap between shirt and skin, and that gap is your air conditioning.`, `Rule three: let the stripe do the talking. A bold stripe with plain trousers and clean sneakers reads as a decision, not an accident. Leave the patterns at one.`] }, { slug: `inside-the-weave`, title: `Inside the weave: how a Ray\xE9 stripe is made`, tag: `Behind the seams`, date: `2 Oct 2026`, read: 6, dek: `From dyed yarn to finished shirt, in a workshop outside Narayanganj.`, cover: u(`journal-weave.jpg`, 39, 1600, 1200), body: [`Most striped shirts are printed: the colour sits on top of white fabric and fades from the outside in. Ours are yarn-dyed, which means every thread is coloured before it is woven.`, `The stripes are set on the loom one thread at a time. A wide stripe on the Sunday shirt is 48 threads of coral, then 48 of cream, repeated across the width of the cloth.`, `After weaving, each bolt is washed once before cutting, so the shirt you get has already done its shrinking. That is why we can promise a true fit.`, `Then the cut and the sew: double-stitched side seams, a back yoke that sits flat, and buttons fitted by hand. Eleven pairs of hands touch every shirt.`] }, { slug: `one-shirt-five-ways`, title: `One shirt, five ways`, tag: `Style notes`, date: `21 Sep 2026`, read: 3, dek: `The Ink Stripe from Monday to the beach on Saturday.`, cover: u(`journal-five.jpg`, 40, 1600, 1200), body: [`Monday: buttoned up, tucked into pleated trousers. Tuesday: open over a white tee with wide jeans. Wednesday: sleeves rolled twice, worn with shorts for a long lunch.`, `Thursday: thrown over a knit as a light jacket when the AC is winning. Saturday: unbuttoned at the beach, over your swimsuit, with nowhere to be.`, `An oversized cut is what makes this work: it hangs like a shirt when it is closed and like a jacket when it is open.`] }];
   var de = [[`XS`, 100, 68, 44], [`S`, 106, 70, 46], [`M`, 112, 72, 48], [`L`, 118, 74, 50], [`XL`, 124, 76, 52], [`XXL`, 130, 78, 54]];
@@ -10058,10 +10057,12 @@ Error generating stack: ` + e17.message + `
   var ke2 = 0;
   var Ae2 = /* @__PURE__ */ new Set();
   function F2(e15) {
+    const before = !N2 && RayeAdminSync.connected() ? structuredClone(P2) : null;
     if (e15(P2), ke2++, !N2) try {
       localStorage.setItem(pe, JSON.stringify(P2));
     } catch {
     }
+    if (before) RayeAdminSync.save(before, P2);
     Ae2.forEach((e16) => e16());
   }
   function I2() {
@@ -10070,23 +10071,28 @@ Error generating stack: ` + e17.message + `
   function je2() {
     if (N2) return [];
     try {
-      return JSON.parse(localStorage.getItem(`raye:v1`) || `{}`).orders ?? [];
+      const current = RayeAdminSync.orders();
+      if (RayeAdminSync.connected()) return current;
+      const previous = JSON.parse(localStorage.getItem(`raye:v1`) || `{}`).orders ?? [];
+      return [...current, ...previous.filter(order => !current.some(item => item.id === order.id))];
     } catch {
       return [];
     }
   }
   function Me2() {
-    let e15 = je2().filter((e16) => !E2.some((t2) => t2.email === e16.email)).map((e16, t2) => ({ id: `s-${e16.email}`, name: e16.name, email: e16.email, phone: e16.phone, district: e16.district, since: e16.t, tier: `new`, tone: t2 % 4 }));
-    return [...e15.filter((t2, n2) => e15.findIndex((e16) => e16.id === t2.id) === n2), ...E2];
+    let e15 = je2().filter((e16) => RayeAdminSync.connected() || !E2.some((t2) => t2.email === e16.email)).map((e16, t2) => ({ id: `s-${e16.email}`, name: e16.name, email: e16.email, phone: e16.phone, district: e16.district, since: e16.t, tier: `new`, tone: t2 % 4 }));
+    return [...e15.filter((t2, n2) => e15.findIndex((e16) => e16.id === t2.id) === n2), ...(RayeAdminSync.connected() ? [] : E2)];
   }
   function L2() {
-    return [...je2().map((e15) => ({ id: e15.id, t: e15.t, customer: E2.find((t2) => t2.email === e15.email)?.id ?? `s-${e15.email}`, lines: e15.lines.map((e16) => ({ slug: e16.slug, size: e16.size, qty: e16.qty, price: e16.price })), subtotal: e15.subtotal, discount: e15.discount, shipping: e15.shipping, total: e15.total, delivery: e15.delivery, payment: e15.payment, promo: e15.promo, status: `new`, fromShop: true })), ..._e2].map((e15) => ({ ...e15, status: P2.status[e15.id] ?? e15.status })).sort((e15, t2) => t2.t - e15.t);
+    return [...je2().map((e15) => ({ id: e15.id, t: e15.t, customer: E2.find((t2) => t2.email === e15.email)?.id ?? `s-${e15.email}`, lines: e15.lines.map((e16) => ({ slug: e16.slug, size: e16.size, qty: e16.qty, price: e16.price })), subtotal: e15.subtotal, discount: e15.discount, shipping: e15.shipping, total: e15.total, delivery: e15.delivery, payment: e15.payment, promo: e15.promo, status: `new`, fromShop: true })), ...(RayeAdminSync.connected() ? [] : _e2)].map((e15) => ({ ...e15, status: P2.status[e15.id] ?? e15.status })).sort((e15, t2) => t2.t - e15.t);
   }
   var R2 = (e15) => Me2().find((t2) => t2.id === e15);
   function z2(e15, t2) {
     let n2 = L2().find((t3) => t3.id === e15);
     !n2 || n2.status === t2 || F2((r2) => {
-      if (r2.status[e15] = t2, t2 === `returned`) for (let e16 of n2.lines) Pe2(r2, e16.slug, e16.size, e16.qty);
+      r2.status[e15] = t2;
+      const stockChange = t2 === `returned` ? 1 : n2.status === `returned` ? -1 : 0;
+      if (stockChange) for (let line of n2.lines) Pe2(r2, line.slug, line.size, stockChange * line.qty);
     });
   }
   function Ne2(e15, t2) {
@@ -10094,7 +10100,7 @@ Error generating stack: ` + e17.message + `
       n2.notes[e15] = [...n2.notes[e15] ?? [], t2];
     });
   }
-  var B2 = (e15) => P2.stock?.[e15] ?? me.products.find((t2) => t2.slug === e15).stock;
+  var B2 = (e15) => ({ ...me.products.find((t2) => t2.slug === e15)?.stock, ...P2.stock?.[e15] });
   var V2 = (e15) => P2.price?.[e15] ?? me.products.find((t2) => t2.slug === e15).price;
   var H = (t2) => p.reduce((e15, n2) => e15 + B2(t2)[n2], 0);
   function Pe2(e15, t2, n2, i2) {
@@ -10554,7 +10560,16 @@ Error generating stack: ` + e17.message + `
     } })] })] }, e15.code)), (0, G.jsxs)(`button`, { type: `button`, className: `code code--add`, "data-in": true, onClick: () => S(`promos?new=1`), children: [(0, G.jsx)(K, { name: `plus`, size: 22 }), (0, G.jsx)(`b`, { children: `New code` }), (0, G.jsx)(`small`, { children: `A % off or free delivery` })] })] }), (0, G.jsxs)(`div`, { className: `promo-row`, children: [(0, G.jsxs)(Z, { className: `dropc`, tone: `teal`, title: `Drop 03 \xB7 Rust Bengal`, sub: `${H(l2.slug)} left`, tools: (0, G.jsx)(`a`, { className: `ibtn ibtn--on-dark`, href: `#/products/rust`, "aria-label": `Stock for Rust Bengal`, title: `Stock`, children: (0, G.jsx)(K, { name: `out` }) }), children: [(0, G.jsx)(`div`, { className: `clock`, role: `timer`, "aria-label": `Time until the drop closes`, children: p2.map(([e15, t3]) => (0, G.jsxs)(`span`, { children: [(0, G.jsx)(`b`, { className: `num`, children: String(t3).padStart(2, `0`) }), (0, G.jsx)(`small`, { children: e15 })] }, e15)) }), (0, G.jsxs)(`p`, { className: `dropc__bar`, children: [(0, G.jsxs)(`span`, { children: [`Sold `, Ze2(), ` of `, M2.batch] }), (0, G.jsx)(`span`, { className: `meter meter--on-dark`, children: (0, G.jsx)(`span`, { className: `meter__fill tone--sand`, style: { transform: `scaleX(${Ze2() / M2.batch})` } }) })] }), (0, G.jsx)(`span`, { className: `sizes-mini sizes-mini--dark`, children: p.map((e15) => {
       let t3 = B2(l2.slug)[e15];
       return (0, G.jsxs)(`i`, { className: t3 === 0 ? `is-out` : t3 <= 3 ? `is-low` : ``, children: [e15, ` \xB7 `, t3] }, e15);
-    }) })] }), (0, G.jsxs)(Z, { className: `bannerc`, title: `Top bar messages`, sub: `The shop rotates these every few seconds`, children: [(0, G.jsx)(`ol`, { className: `ann`, children: te.map((e15, t3) => (0, G.jsxs)(`li`, { children: [(0, G.jsx)(`span`, { className: `num`, children: t3 + 1 }), e15] }, e15)) }), (0, G.jsxs)(`a`, { className: `btn btn--ghost btn--sm`, href: `../`, target: `_blank`, rel: `noopener`, children: [(0, G.jsx)(K, { name: `store`, size: 15 }), `See it in the shop`] })] })] }), (0, G.jsx)(Gt2, { open: o2 || !!n2, edit: n2, onClose: () => {
+    }) })] }), (0, G.jsxs)(Z, { className: `bannerc`, title: `Top bar messages`, sub: `The shop rotates these every few seconds`, children: [
+      (0, G.jsxs)(`div`, {
+        style: { display: `flex`, alignItems: `center`, justifyContent: `space-between`, gap: 12 },
+        children: [`Show promotion in navbar`, (0, G.jsx)(ft2, {
+          on: P2.settings?.showNavbarPromotion !== false,
+          label: `Show promotion in navbar`,
+          onChange: (showNavbarPromotion) => Ue2({ showNavbarPromotion })
+        })]
+      }),
+      (0, G.jsx)(`ol`, { className: `ann`, children: RayeData.announcementMessages(P2.settings, c2.find(promo => promo.code === `RAYE10`)).map((e15, t3) => (0, G.jsxs)(`li`, { children: [(0, G.jsx)(`span`, { className: `num`, children: t3 + 1 }), e15] }, e15)) }), (0, G.jsxs)(`a`, { className: `btn btn--ghost btn--sm`, href: `../`, target: `_blank`, rel: `noopener`, children: [(0, G.jsx)(K, { name: `store`, size: 15 }), `See it in the shop`] })] })] }), (0, G.jsx)(Gt2, { open: o2 || !!n2, edit: n2, onClose: () => {
       i2(void 0), o2 && S(`promos`);
     } })] });
   }
@@ -10677,5 +10692,16 @@ Error generating stack: ` + e17.message + `
       We2(e16), document.documentElement.dataset.theme = e16;
     }), "aria-label": t2.theme === `dark` ? `Switch to light theme` : `Switch to dark theme`, children: [(0, G.jsx)(K, { name: t2.theme === `dark` ? `sun` : `moon` }), (0, G.jsxs)(`span`, { className: `dock__tip`, children: [t2.theme === `dark` ? `Light` : `Dark`, ` theme`] })] })] }), (0, G.jsx)(`main`, { className: `main`, id: `main`, ref: n2, children: (0, G.jsx)(o2, {}) }, e15.page)] }), (0, G.jsx)($t2, { open: i2, onClose: () => a2(false) }), (0, G.jsx)(ct2, {})] });
   }
+  RayeAdminSync.start((remote) => {
+    if (remote) {
+      const promoAdded = Object.keys(remote.promos).filter(code => !Object.hasOwn(me.promos, code));
+      const { price, stock, promos, status, promoUses } = remote;
+      P2 = { ...P2, price, stock, promos, status, promoUses, promoAdded, settings: { ...P2.settings, ...remote.settings } };
+    } else {
+      P2 = Oe2();
+    }
+    ke2++;
+    Ae2.forEach(listener => listener());
+  });
   (0, _2.createRoot)(document.getElementById(`root`)).render((0, G.jsx)(en2, {}));
 })();
