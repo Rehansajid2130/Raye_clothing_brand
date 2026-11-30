@@ -1086,6 +1086,8 @@
     }
 
 </style>
+  <link rel="stylesheet" href="storefront.css">
+  <script src="storefront.js"></script>
 </head>
 
 <body>
@@ -1393,6 +1395,7 @@
       </div>
 
       <nav style="display: flex; flex-direction: column; overflow-y: auto;">
+        <a href="#search" class="mobile-nav-link" onclick="event.preventDefault(); closeMobileMenu(); openSearch()">Search shirts</a>
         <a href="shop.html" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>The Shop (12 Shirts)</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>

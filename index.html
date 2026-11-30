@@ -3157,6 +3157,8 @@
     }
 
 </style>
+  <link rel="stylesheet" href="storefront.css">
+  <script src="storefront.js"></script>
 </head>
 
 <body>
@@ -3267,7 +3269,7 @@
             <polyline points="12 5 19 12 12 19" />
           </svg>
         </a>
-        <a href="product.html#sizing-guide" class="btn-secondary" data-magnetic>See what's new</a>
+        <a href="shop.html?badge=new" class="btn-secondary" data-magnetic>See what's new</a>
       </div>
     </div>
 
@@ -3890,10 +3892,10 @@
         <div>
           <h3 class="footer-col-title">HELP</h3>
           <div class="footer-col-links">
-            <a href="#faqs">FAQs</a>
-            <a href="#shipping">Shipping & returns</a>
-            <a href="product.html">Size guide</a>
-            <a href="#contact">Contact us</a>
+            <a href="help.html#faq">FAQs</a>
+            <a href="help.html#shipping">Shipping & returns</a>
+            <a href="help.html#sizes">Size guide</a>
+            <a href="help.html#contact">Contact us</a>
           </div>
         </div>
 
@@ -4289,6 +4291,7 @@
       </div>
 
       <nav style="display: flex; flex-direction: column; overflow-y: auto;">
+        <a href="#search" class="mobile-nav-link" onclick="event.preventDefault(); closeMobileMenu(); openSearch()">Search shirts</a>
         <a href="shop.html" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>The Shop (12 Shirts)</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
@@ -4386,16 +4389,8 @@
       }
     } catch (e) { }
 
-    // Seed default cart items if empty so clicking the bag always shows items
-    if (cartItems.length === 0) {
-      cartItems = [
-        { id: 'raye-01', slug: 'lido', name: 'Lido Stripe', size: 'M', price: 2890, stripeColor: '#1D594E', qty: 1 },
-        { id: 'raye-02', slug: 'sunday', name: 'Sunday Stripe', size: 'L', price: 2890, stripeColor: '#EF5E4B', qty: 1 }
-      ];
-      localStorage.setItem('raye_cart', JSON.stringify(cartItems));
-    }
 
-    let wishlistItems = ['raye-01', 'raye-02', 'raye-04'];
+    let wishlistItems = [];
     try {
       const savedWish = localStorage.getItem('raye_wishlist');
       if (savedWish) {
@@ -4405,7 +4400,6 @@
         }
       }
     } catch (e) { }
-    localStorage.setItem('raye_wishlist', JSON.stringify(wishlistItems));
 
     let toastTimeout = null;
 
@@ -4439,7 +4433,7 @@
         const delay = Math.min(idx * 0.04, 0.25);
         return `
         <article class="product-card card-fade-in" data-id="${product.id}" style="animation-delay: ${delay}s;">
-          <div class="card-visual" onclick="location.href='product.html?slug=' + '${product.slug || product.id}'" style="position: relative; overflow: hidden; background: #F4EFE6;">
+          <div class="card-visual" style="position: relative; overflow: hidden; background: #F4EFE6;">
             ${product.badge ? `<span class="status-badge ${product.badge === 'SALE' ? 'badge-sale' : (product.badge === 'POPULAR' ? 'badge-popular' : 'badge-new')}">${product.badge}</span>` : ''}
             
             <button class="wishlist-btn ${wishlistItems.includes(product.id) ? 'active' : ''}" onclick="toggleWishlist(event, '${product.id}', this)" aria-label="Add to wishlist">
@@ -4448,25 +4442,18 @@
               </svg>
             </button>
 
+            <a class="card-photo-link" href="product.html?slug=${product.slug || product.id}" aria-label="${product.name}">
             <!-- Flat Hanger View -->
             <div class="view-layer view-flat">
-              <img src="${flatImg}" alt="${product.name}" loading="lazy">
+              <img src="${flatImg}" alt="" loading="lazy">
             </div>
 
             <!-- On-Model Lifestyle View (Fades in on hover) -->
             <div class="view-layer view-model">
-              <img src="${modelImg}" alt="${product.name} on model" loading="lazy">
+              <img src="${modelImg}" alt="" loading="lazy">
             </div>
+            </a>
 
-            <!-- Quick Add Size Pill Bar -->
-            <div class="quick-add-bar">
-              <span class="quick-add-label">Quick add</span>
-              <div class="size-pills">
-                ${product.sizes.map(size => `
-                  <button class="size-btn" onclick="quickAdd(event, '${product.id}', '${product.name}', '${size}', ${product.price}, '${product.stripeColor}', this)">${size}</button>
-                `).join('')}
-              </div>
-            </div>
           </div>
 
           <!-- Bottom Product Meta -->
@@ -4484,6 +4471,14 @@
                 ${product.colors.map(c => `<span class="swatch-dot" style="background-color: ${c};" title="${c}"></span>`).join('')}
               </div>
             </div>
+            <details class="quick-add-bar">
+              <summary>Quick add</summary>
+              <div class="size-pills">
+                ${product.sizes.map(size => `
+                  <button class="size-btn" onclick="quickAdd(event, '${product.id}', '${product.name}', '${size}', ${product.price}, '${product.stripeColor}')">${size}</button>
+                `).join('')}
+              </div>
+            </details>
           </div>
         </article>
       `;
@@ -4515,25 +4510,13 @@
     }
 
     // 6. Quick Add & Cart Management
-    function quickAdd(event, productId, productName, size, price, stripeColor, btn) {
+    function quickAdd(event, productId, productName, size, price, stripeColor) {
       if (event) {
         event.preventDefault();
         event.stopPropagation();
       }
 
-      const existing = cartItems.find(item => item.id === productId && item.size === size);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cartItems.push({
-          id: productId,
-          name: productName,
-          size: size,
-          price: price,
-          stripeColor: stripeColor,
-          qty: 1
-        });
-      }
+      RayeStore.addToCart(cartItems, { id: productId, name: productName, size, price, stripeColor });
 
       updateNavbar();
 
@@ -4542,17 +4525,6 @@
         bagBtnEl.classList.remove('bounce');
         void bagBtnEl.offsetWidth;
         bagBtnEl.classList.add('bounce');
-      }
-
-      const bar = btn ? btn.closest('.quick-add-bar') : null;
-      if (bar) {
-        const originalHTML = bar.innerHTML;
-        bar.classList.add('success');
-        bar.innerHTML = `<span style="font-weight: 800; font-size: 11px; color: var(--color-butter); letter-spacing: 0.05em;">✓ Added · ${size}</span>`;
-        setTimeout(() => {
-          bar.classList.remove('success');
-          bar.innerHTML = originalHTML;
-        }, 1800);
       }
 
       showToast(`✓ Added ${productName}, size ${size}`);
@@ -4746,7 +4718,7 @@
           <div>
             <p style="font-weight: 800; font-size: 13px; color: var(--color-jet);">${shirt.name}</p>
             <p style="font-size: 11px; font-weight: 700; color: var(--color-coral); margin-top: 2px;">Rs. ${shirt.price.toLocaleString()}</p>
-            <button onclick="quickAdd(event, '${shirt.id}', '${shirt.name}', 'M', ${shirt.price}, '${shirt.stripeColor}', null)" style="margin-top: 8px; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 9999px; background: var(--color-butter); border: 1.2px solid var(--color-jet); cursor: pointer;">
+            <button onclick="quickAdd(event, '${shirt.id}', '${shirt.name}', 'M', ${shirt.price}, '${shirt.stripeColor}')" style="margin-top: 8px; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 9999px; background: var(--color-butter); border: 1.2px solid var(--color-jet); cursor: pointer;">
               + Move to Bag (M)
             </button>
           </div>

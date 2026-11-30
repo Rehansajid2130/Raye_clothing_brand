@@ -2302,6 +2302,8 @@
     }
 
 </style>
+  <link rel="stylesheet" href="storefront.css">
+  <script src="storefront.js"></script>
 </head>
 
 <body>
@@ -2479,6 +2481,7 @@
       </div>
 
       <nav style="display: flex; flex-direction: column; overflow-y: auto;">
+        <a href="#search" class="mobile-nav-link" onclick="event.preventDefault(); closeMobileMenu(); openSearch()">Search shirts</a>
         <a href="shop.html" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>The Shop (12 Shirts)</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
@@ -2549,16 +2552,16 @@
           <li><a href="shop.html?sleeve=short">Short Sleeve</a></li>
           <li><a href="shop.html?sleeve=long">Long Sleeve</a></li>
           <li><a href="shop.html?badge=new">The Edit 02</a></li>
-          <li><a href="product.html#sizing">Size Calculator</a></li>
+          <li><a href="product.html#sizing-guide">Size Calculator</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Help</h4>
         <ul>
-          <li><a href="help.html#faqs">Delivery FAQs</a></li>
+          <li><a href="help.html#faq">Delivery FAQs</a></li>
           <li><a href="help.html#shipping">Shipping & Returns</a></li>
-          <li><a href="help.html#sizing">Size Guide</a></li>
+          <li><a href="help.html#sizes">Size Guide</a></li>
           <li><a href="help.html#contact">Contact Support</a></li>
         </ul>
       </div>
@@ -2646,21 +2649,8 @@
     ];
 
     // Canonical slug and legacy ID normalizer
-    const SLUG_MAP = {
-      'raye-01': 'lido', 'raye-02': 'sunday', 'raye-03': 'harbour', 'raye-04': 'clay',
-      'raye-05': 'butter', 'raye-06': 'marina', 'raye-07': 'pistachio', 'raye-08': 'rust',
-      'raye-09': 'seafoam', 'raye-10': 'midnight', 'raye-11': 'tangerine', 'raye-12': 'ink',
-      'biarritz': 'pistachio', 'positano': 'rust', 'capri': 'seafoam', 'amalfi': 'midnight',
-      'antibes': 'tangerine', 'monaco': 'ink'
-    };
-
-    function normalizeToSlug(id) {
-      if (!id) return '';
-      return SLUG_MAP[id] || id;
-    }
-
     function getShirt(idOrSlug) {
-      const slug = normalizeToSlug(idOrSlug);
+      const slug = RayeStore.productSlug(idOrSlug);
       return CATALOG.find(p => p.slug === slug || p.id === slug) || CATALOG.find(p => p.id === idOrSlug);
     }
 
@@ -2671,16 +2661,11 @@
       if (savedWish) {
         const parsed = JSON.parse(savedWish);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          wishlist = parsed.map(normalizeToSlug);
+          wishlist = parsed.map(RayeStore.productSlug);
         }
       }
     } catch (e) { }
 
-    // Seed default favorite shirts if none found so the user experiences the page populated
-    if (wishlist.length === 0) {
-      wishlist = ['lido', 'sunday', 'clay'];
-      localStorage.setItem('raye_wishlist', JSON.stringify(wishlist));
-    }
 
     let cart = [];
     try {
@@ -2691,13 +2676,6 @@
       }
     } catch (e) { }
 
-    if (cart.length === 0) {
-      cart = [
-        { id: 'lido', slug: 'lido', name: 'Lido Stripe', size: 'M', price: 2890, hex: '#0e4f4b', qty: 1 },
-        { id: 'sunday', slug: 'sunday', name: 'Sunday Stripe', size: 'L', price: 2890, hex: '#ff6b4a', qty: 1 }
-      ];
-      localStorage.setItem('raye_cart', JSON.stringify(cart));
-    }
 
     // 3. Render Saved Grid
     function renderWishlist() {
@@ -2808,14 +2786,6 @@
         if (idx !== -1) {
           wishlist.splice(idx, 1);
         }
-        // Also remove legacy ID representation if present
-        for (const [legacy, canonical] of Object.entries(SLUG_MAP)) {
-          if (canonical === slug) {
-            const legIdx = wishlist.indexOf(legacy);
-            if (legIdx !== -1) wishlist.splice(legIdx, 1);
-          }
-        }
-
         localStorage.setItem('raye_wishlist', JSON.stringify(wishlist));
         renderWishlist();
 
@@ -2830,20 +2800,8 @@
       const shirt = getShirt(slug);
       if (!shirt) return;
 
-      const existing = cart.find(item => (item.slug === slug || item.id === slug) && item.size === size);
-      if (existing) {
-        existing.qty = Math.min(5, (existing.qty || 1) + 1);
-      } else {
-        cart.push({
-          id: shirt.slug,
-          slug: shirt.slug,
-          name: shirt.name,
-          price: shirt.price,
-          size: size,
-          hex: shirt.hex,
-          qty: 1
-        });
-      }
+      const { id, name, price, hex } = shirt;
+      RayeStore.addToCart(cart, { id, slug: shirt.slug, name, price, size, hex }, 1, 5);
 
       localStorage.setItem('raye_cart', JSON.stringify(cart));
       updateNavbar();
@@ -2857,20 +2815,8 @@
       wishlist.forEach(id => {
         const shirt = getShirt(id);
         if (shirt) {
-          const existing = cart.find(item => item.slug === shirt.slug && item.size === 'M');
-          if (existing) {
-            existing.qty = Math.min(5, (existing.qty || 1) + 1);
-          } else {
-            cart.push({
-              id: shirt.slug,
-              slug: shirt.slug,
-              name: shirt.name,
-              price: shirt.price,
-              size: 'M',
-              hex: shirt.hex,
-              qty: 1
-            });
-          }
+          const { slug, name, price, hex } = shirt;
+          RayeStore.addToCart(cart, { id: slug, slug, name, price, size: 'M', hex }, 1, 5);
         }
       });
 

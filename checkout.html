@@ -898,6 +898,8 @@
     }
 
 </style>
+  <link rel="stylesheet" href="storefront.css">
+  <script src="storefront.js"></script>
 </head>
 
 <body>
@@ -1008,28 +1010,28 @@
         <div class="form-panel">
           <h2>3. Delivery method</h2>
           <div class="radios-group" id="deliveryGroup">
-            <label class="radio-card active" onclick="selectDelivery('lahore', 150, this)">
+            <label class="radio-card active">
               <div>
-                <input type="radio" name="delMethod" checked>
+                <input type="radio" name="delMethod" value="lahore" checked onchange="selectDelivery(this.value, this.closest('.radio-card'))">
                 <strong>Lahore / Karachi</strong> · 1–2 working days
               </div>
-              <span id="delCostLocal" style="font-weight: 800; font-family: var(--font-display);">Rs. 150</span>
+              <span id="delCostLocal" style="font-weight: 800; font-family: var(--font-display);">Rs. 80</span>
             </label>
 
-            <label class="radio-card" onclick="selectDelivery('outside', 150, this)">
+            <label class="radio-card">
               <div>
-                <input type="radio" name="delMethod">
+                <input type="radio" name="delMethod" value="outside" onchange="selectDelivery(this.value, this.closest('.radio-card'))">
                 <strong>All Across Pakistan</strong> · 3–5 working days (TCS / Trax)
               </div>
               <span id="delCostOutside" style="font-weight: 800; font-family: var(--font-display);">Rs. 150</span>
             </label>
 
-            <label class="radio-card" onclick="selectDelivery('express', 250, this)">
+            <label class="radio-card">
               <div>
-                <input type="radio" name="delMethod">
+                <input type="radio" name="delMethod" value="express" onchange="selectDelivery(this.value, this.closest('.radio-card'))">
                 <strong>Express Delivery</strong> · Lahore / Karachi next day before 8 pm
               </div>
-              <span style="font-weight: 800; font-family: var(--font-display);">Rs. 250</span>
+              <span id="delCostExpress" style="font-weight: 800; font-family: var(--font-display);">Rs. 250</span>
             </label>
           </div>
         </div>
@@ -1037,17 +1039,17 @@
         <!-- 4. Payment Method -->
         <div class="form-panel">
           <h2>4. Payment method</h2>
-          <div class="radios-group">
-            <label class="radio-card active" onclick="selectPayment('cod', this)">
+          <div id="paymentGroup" class="radios-group">
+            <label class="radio-card active">
               <div>
-                <input type="radio" name="payMethod" checked>
+                <input type="radio" name="payMethod" value="cod" checked onchange="selectPayment(this.value, this.closest('.radio-card'))">
                 <strong>Cash on delivery (COD)</strong> · Pay when it arrives
               </div>
               <span>💵</span>
             </label>
 
-            <label class="radio-card" onclick="selectPayment('jazzcash', this)">
-                <input type="radio" name="pay" value="jazzcash">
+            <label class="radio-card">
+                <input type="radio" name="payMethod" value="jazzcash" onchange="selectPayment(this.value, this.closest('.radio-card'))">
                 <div class="radio-content">
                   <strong>JazzCash</strong> · Send via 0300-1234567 or App Request
                   <small>Instant digital confirmation</small>
@@ -1055,8 +1057,8 @@
                 <span style="color: #DE2128; font-weight: 800;">JazzCash</span>
             </label>
 
-            <label class="radio-card" onclick="selectPayment('easypaisa', this)">
-                <input type="radio" name="pay" value="easypaisa">
+            <label class="radio-card">
+                <input type="radio" name="payMethod" value="easypaisa" onchange="selectPayment(this.value, this.closest('.radio-card'))">
                 <div class="radio-content">
                   <strong>Easypaisa</strong> · Send via 0300-1234567 / QR code
                   <small>No additional transaction fee</small>
@@ -1064,9 +1066,9 @@
                 <span style="color: #00A859; font-weight: 800;">Easypaisa</span>
             </label>
 
-            <label class="radio-card" onclick="selectPayment('card', this)">
+            <label class="radio-card">
               <div>
-                <input type="radio" name="payMethod">
+                <input type="radio" name="payMethod" value="card" onchange="selectPayment(this.value, this.closest('.radio-card'))">
                 <strong>Credit or Debit Card</strong> · Visa, Mastercard, Amex
               </div>
               <span>💳</span>
@@ -1114,8 +1116,8 @@
     let cart = []; try { cart = JSON.parse(localStorage.getItem('raye_cart') || '[]'); } catch(e) { cart = []; }
     const activePromo = localStorage.getItem('raye_promo') || null;
 
-    let selectedDeliveryFee = 80;
-    let selectedDeliveryName = 'Lahore / Karachi (1-2 days)';
+    const deliveryNames = { lahore: 'Lahore / Karachi (TCS)', outside: 'All Across Pakistan (TCS / Trax)', express: 'Express Delivery' };
+    let selectedDelivery = 'lahore';
     let selectedPayment = 'Cash on delivery';
 
     function initCheckout() {
@@ -1133,18 +1135,15 @@
         </li>
       `).join('');
 
+      for (const [type, label] of Object.entries({ lahore: 'delCostLocal', outside: 'delCostOutside', express: 'delCostExpress' })) {
+        const { shipping } = RayeStore.totals(cart, activePromo, type);
+        document.getElementById(label).textContent = shipping === 0 ? 'Free' : 'Rs. ' + shipping;
+      }
       calculateTotals();
     }
 
     function calculateTotals() {
-      const subtotal = cart.reduce((acc, item) => acc + (item.price * (item.qty || 1)), 0);
-      let shipping = subtotal >= 3000 ? 0 : selectedDeliveryFee;
-
-      let discount = 0;
-      if (activePromo === 'RAYE10') discount = Math.round(subtotal * 0.1);
-      if (activePromo === 'SALTAIR') shipping = 0;
-
-      const total = Math.max(0, subtotal - discount + shipping);
+      const { subtotal, discount, shipping, total } = RayeStore.totals(cart, activePromo, selectedDelivery);
 
       document.getElementById('subtotalVal').textContent = 'Rs. ' + subtotal.toLocaleString('en-PK');
       document.getElementById('shippingVal').textContent = shipping === 0 ? 'Free' : 'Rs. ' + shipping;
@@ -1157,20 +1156,19 @@
       document.getElementById('totalVal').textContent = 'Rs. ' + total.toLocaleString('en-PK');
     }
 
-    function selectDelivery(type, fee, el) {
+    function selectDelivery(type, el) {
       document.querySelectorAll('#deliveryGroup .radio-card').forEach(c => c.classList.remove('active'));
       el.classList.add('active');
       el.querySelector('input').checked = true;
-      selectedDeliveryFee = fee;
-      selectedDeliveryName = type === 'lahore' ? 'Lahore / Karachi (TCS)' : type === 'nationwide' ? 'All Across Pakistan (TCS)' : 'Express Delivery';
+      selectedDelivery = type;
       calculateTotals();
     }
 
     function selectPayment(type, el) {
-      document.querySelectorAll('.form-panel:last-of-type .radio-card').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('#paymentGroup .radio-card').forEach(c => c.classList.remove('active'));
       el.classList.add('active');
       el.querySelector('input').checked = true;
-      selectedPayment = type.toUpperCase();
+      selectedPayment = ({ cod: 'Cash on delivery', jazzcash: 'JazzCash', easypaisa: 'Easypaisa', card: 'Credit or Debit Card' })[type];
     }
 
     function updateDeliveryOptions() {
@@ -1178,19 +1176,16 @@
       const isLocal = dist === 'Lahore' || dist === 'Karachi';
       // Auto-toggle appropriate default
       if (!isLocal) {
-        selectDelivery('outside', 150, document.querySelectorAll('#deliveryGroup .radio-card')[1]);
+        selectDelivery('outside', document.querySelectorAll('#deliveryGroup .radio-card')[1]);
       } else {
-        selectDelivery('lahore', 150, document.querySelectorAll('#deliveryGroup .radio-card')[0]);
+        selectDelivery('lahore', document.querySelectorAll('#deliveryGroup .radio-card')[0]);
       }
     }
 
     function handlePlaceOrder(e) {
       e.preventDefault();
       const orderId = 'RY-' + Math.floor(1000 + Math.random() * 9000);
-      const subtotal = cart.reduce((acc, item) => acc + (item.price * (item.qty || 1)), 0);
-      const discount = activePromo === 'RAYE10' ? Math.round(subtotal * 0.1) : 0;
-      const shipping = subtotal >= 3000 ? 0 : selectedDeliveryFee;
-      const total = subtotal - discount + shipping;
+      const { subtotal, discount, shipping, total } = RayeStore.totals(cart, activePromo, selectedDelivery);
 
       const orderData = {
         id: orderId,
@@ -1199,7 +1194,7 @@
         email: document.getElementById('cEmail').value,
         phone: document.getElementById('cPhone').value,
         address: document.getElementById('cAddress').value + ', ' + document.getElementById('cArea').value + ', ' + document.getElementById('cDistrict').value,
-        deliveryMethod: selectedDeliveryName,
+        deliveryMethod: deliveryNames[selectedDelivery],
         paymentMethod: selectedPayment,
         items: [...cart],
         subtotal: subtotal,

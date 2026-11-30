@@ -193,14 +193,14 @@
     .navbar {
       position: sticky; top: 0; z-index: 40; height: 64px;
       background-color: var(--color-coral); border-bottom: 1.5px solid var(--color-jet);
-      display: flex; align-items: center; justify-content: space-between; padding: 0 32px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 0 32px;
       margin: 0;
     }
-    .nav-links { display: flex; gap: 24px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
     .nav-link { font-size: var(--text-13); font-weight: 600; color: var(--color-jet); text-decoration: none; }
     .nav-link:hover { text-decoration: underline; text-underline-offset: 4px; }
     .nav-logo {
-      position: absolute; left: 50%; transform: translateX(-50%);
+      line-height: 1;
       font-family: var(--font-serif); font-style: italic; font-size: 34px; font-weight: 600;
       color: var(--color-jet); text-decoration: none;
     }
@@ -539,7 +539,7 @@
     }
 
     /* Navbar Icons & Badges */
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
     .icon-btn {
       width: 34px; height: 34px; border-radius: 50%; background-color: var(--color-pine);
       border: 1.5px solid var(--color-jet); display: flex; align-items: center; justify-content: center;
@@ -664,8 +664,6 @@
       .catalog-layout { grid-template-columns: 1fr; }
       .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .navbar { padding: 0 16px; }
-      .nav-links { display: none; }
-      .mobile-menu-btn { display: flex; }
     }
     @media (max-width: 600px) {
       .products-grid { grid-template-columns: 1fr; }
@@ -984,6 +982,7 @@
         align-items: center !important;
         justify-content: space-between !important;
         padding: 0 12px !important;
+        gap: 0;
         height: 56px !important;
         position: sticky !important;
         top: 0 !important;
@@ -1049,12 +1048,8 @@
       }
 
       /* Hide redundant Search & Account buttons on mobile screens to prevent crowding */
-      .nav-search-btn,
-      .nav-account-btn,
-      .nav-actions .nav-search-btn,
-      .nav-actions .nav-account-btn,
-      .nav-tools .nav-search-btn,
-      .nav-tools .nav-account-btn {
+      .navbar .nav-actions .nav-search-btn,
+      .navbar .nav-actions .nav-account-btn {
         display: none !important;
       }
 
@@ -1153,6 +1148,8 @@
     }
 
 </style>
+  <link rel="stylesheet" href="storefront.css">
+  <script src="storefront.js"></script>
 </head>
 <body>
 
@@ -1177,7 +1174,7 @@
 
     <!-- Desktop Navigation Links -->
     <nav class="nav-links" aria-label="Navigation">
-      <a href="shop.html" class="nav-link">Shop</a>
+      <a href="shop.html" class="nav-link" aria-current="page">Shop</a>
       <a href="about.html" class="nav-link">About</a>
       <a href="journal.html" class="nav-link">Journal</a>
       <a href="help.html" class="nav-link">Help</a>
@@ -1231,10 +1228,10 @@
       <p class="shop-subhead">Every shirt is yarn-dyed cotton-linen, pre-washed for a true fit, and made in Pakistan.</p>
 
       <div class="category-pills">
-        <button class="cat-btn active" onclick="setCategory('all', this)">All shirts</button>
-        <button class="cat-btn" onclick="setCategory('short', this)">Short sleeve</button>
-        <button class="cat-btn" onclick="setCategory('long', this)">Long sleeve</button>
-        <button class="cat-btn" onclick="setCategory('new', this)">New in</button>
+        <button class="cat-btn active" data-category="all" onclick="setCategory('all')">All shirts</button>
+        <button class="cat-btn" data-category="short" onclick="setCategory('short')">Short sleeve</button>
+        <button class="cat-btn" data-category="long" onclick="setCategory('long')">Long sleeve</button>
+        <button class="cat-btn" data-category="new" onclick="setCategory('new')">New in</button>
       </div>
     </div>
 
@@ -1559,6 +1556,7 @@
       </div>
 
       <nav style="display: flex; flex-direction: column; overflow-y: auto;">
+        <a href="#search" class="mobile-nav-link" onclick="event.preventDefault(); closeMobileMenu(); openSearch()">Search shirts</a>
         <a href="shop.html" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>The Shop (12 Shirts)</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
@@ -1655,21 +1653,16 @@
 
     const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
-    let currentCategory = 'all';
+    const categoryParams = new URLSearchParams(location.search);
+    const sleeve = categoryParams.get('sleeve');
+    let currentCategory = categoryParams.get('badge') === 'new' ? 'new' :
+      ['short', 'long'].includes(sleeve) ? sleeve : 'all';
     let selectedColors = [];
     let selectedSizes = [];
     let stockOnly = false;
     let sortBy = 'featured';
 
     // Shared State via LocalStorage
-    function normalizeId(id) {
-      const map = {
-        'lido': 'raye-01', 'sunday': 'raye-02', 'harbour': 'raye-03', 'clay': 'raye-04',
-        'butter': 'raye-05', 'marina': 'raye-06', 'pistachio': 'raye-07', 'rust': 'raye-08',
-        'seafoam': 'raye-09', 'midnight': 'raye-10', 'tangerine': 'raye-11', 'ink': 'raye-12'
-      };
-      return map[id] || id;
-    }
 
     let cartItems = [];
     try {
@@ -1680,25 +1673,17 @@
       }
     } catch(e) {}
 
-    if (cartItems.length === 0) {
-      cartItems = [
-        { id: 'raye-01', slug: 'lido', name: 'Lido Stripe', size: 'M', price: 2890, stripeColor: '#1D594E', qty: 1 },
-        { id: 'raye-02', slug: 'sunday', name: 'Sunday Stripe', size: 'L', price: 2890, stripeColor: '#EF5E4B', qty: 1 }
-      ];
-      localStorage.setItem('raye_cart', JSON.stringify(cartItems));
-    }
 
-    let wishlistItems = ['raye-01', 'raye-02', 'raye-04'];
+    let wishlistItems = [];
     try {
       const savedWish = localStorage.getItem('raye_wishlist');
       if (savedWish) {
         const parsed = JSON.parse(savedWish);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          wishlistItems = parsed.map(normalizeId);
+          wishlistItems = parsed.map(RayeStore.productSlug);
         }
       }
     } catch(e) {}
-    localStorage.setItem('raye_wishlist', JSON.stringify(wishlistItems));
 
     let toastTimeout = null;
 
@@ -1810,7 +1795,7 @@
 
         return `
         <article class="product-card card-fade-in" style="animation-delay: ${delay}s;">
-          <div class="card-visual" onclick="location.href='product.html?slug=' + (p.slug || p.id)" style="position: relative; overflow: hidden; background: #F4EFE6;">
+          <div class="card-visual" style="position: relative; overflow: hidden; background: #F4EFE6;">
             ${p.badge ? `<span class="status-badge ${p.badgeClass}">${p.badge}</span>` : ''}
 
             <!-- Wishlist Heart -->
@@ -1820,25 +1805,18 @@
               </svg>
             </button>
 
+            <a class="card-photo-link" href="product.html?slug=${p.slug || p.id}" aria-label="${p.name}">
             <!-- Flat Lay Photo -->
             <div class="view-layer view-flat">
-              <img src="${flatImg}" alt="${p.name}" loading="lazy">
+              <img src="${flatImg}" alt="" loading="lazy">
             </div>
 
             <!-- On Model Photo (Fades in on hover) -->
             <div class="view-layer view-model">
-              <img src="${modelImg}" alt="${p.name} on model" loading="lazy">
+              <img src="${modelImg}" alt="" loading="lazy">
             </div>
+            </a>
 
-            <!-- Quick Add Pill -->
-            <div class="quick-add-bar" onclick="event.stopPropagation()">
-              <span class="quick-add-label">Quick add</span>
-              <div class="size-pills">
-                ${p.sizes.map(s => `
-                  <button class="size-btn" onclick="quickAdd(event, '${p.id}', '${p.name}', '${s}', ${p.price}, '${p.hex}', this)">${s}</button>
-                `).join('')}
-              </div>
-            </div>
           </div>
 
           <div class="card-meta">
@@ -1860,16 +1838,38 @@
               <span class="price-current">Rs. ${p.price.toLocaleString('en-PK')}</span>
               ${p.origPrice || p.was ? `<span class="price-original">Rs. ${(p.origPrice || p.was).toLocaleString('en-PK')}</span>` : ''}
             </div>
+            <details class="quick-add-bar">
+              <summary>Quick add</summary>
+              <div class="size-pills">
+                ${p.sizes.map(s => `
+                  <button class="size-btn" onclick="quickAdd(event, '${p.id}', '${p.name}', '${s}', ${p.price}, '${p.hex}')">${s}</button>
+                `).join('')}
+              </div>
+            </details>
           </div>
         </article>
       `;
       }).join('');
     }
 
-    function setCategory(cat, btn) {
+    function updateCategoryButtons() {
+      document.querySelectorAll('.cat-btn').forEach(button => {
+        const selected = button.dataset.category === currentCategory;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+    }
+
+    function setCategory(cat) {
       currentCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      const params = new URLSearchParams(location.search);
+      params.delete('badge');
+      params.delete('sleeve');
+      if (cat === 'new') params.set('badge', 'new');
+      if (cat === 'short' || cat === 'long') params.set('sleeve', cat);
+      const query = params.toString();
+      history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+      updateCategoryButtons();
       renderCatalog(true);
     }
 
@@ -1906,33 +1906,19 @@
     }
 
     function clearFilters() {
-      currentCategory = 'all';
       selectedColors = [];
       selectedSizes = [];
       stockOnly = false;
-      document.querySelectorAll('.cat-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
       document.querySelectorAll('.swatch-btn, .size-circle-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('stockFilter').checked = false;
-      renderCatalog(true);
+      setCategory('all');
     }
 
     // Quick Add & Cart Methods
-    function quickAdd(event, productId, name, size, price, stripeColor, btn) {
+    function quickAdd(event, productId, name, size, price, stripeColor) {
       if (event) { event.preventDefault(); event.stopPropagation(); }
 
-      const existing = cartItems.find(item => item.id === productId && item.size === size);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cartItems.push({
-          id: productId,
-          name: name,
-          size: size,
-          price: price,
-          stripeColor: stripeColor,
-          qty: 1
-        });
-      }
+      RayeStore.addToCart(cartItems, { id: productId, name, size, price, stripeColor });
 
       updateNavbar();
 
@@ -2104,7 +2090,7 @@
           <div>
             <p style="font-weight: 800; font-size: 13px; color: var(--color-jet);">${shirt.name}</p>
             <p style="font-size: 11px; font-weight: 700; color: var(--color-coral); margin-top: 2px;">Rs. ${shirt.price.toLocaleString()}</p>
-            <button onclick="quickAdd(event, '${shirt.id}', '${shirt.name}', 'M', ${shirt.price}, '${shirt.hex}', null)" style="margin-top: 8px; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 9999px; background: var(--color-butter); border: 1.2px solid var(--color-jet); cursor: pointer;">
+            <button onclick="quickAdd(event, '${shirt.id}', '${shirt.name}', 'M', ${shirt.price}, '${shirt.hex}')" style="margin-top: 8px; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 9999px; background: var(--color-butter); border: 1.2px solid var(--color-jet); cursor: pointer;">
               + Move to Bag (M)
             </button>
           </div>
@@ -2312,6 +2298,8 @@
       if (toastTimeout) clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => toast.classList.remove('show'), 3500);
     }
+
+    updateCategoryButtons();
 
     // Initial paint: skeleton shimmer displays first, then seamlessly reveals catalog
     setTimeout(() => {

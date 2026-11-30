@@ -1,0 +1,56 @@
+@media (width > 820px) {
+  .navbar .mobile-menu-btn { display: none !important; }
+  .navbar .nav-links { display: flex; }
+}
+
+.drawer-backdrop:not(.open),
+.search-modal-backdrop:not(.open),
+.account-modal-backdrop:not(.open),
+.checkout-modal-backdrop:not(.open),
+#sizeModalBackdrop:not(.open) {
+  visibility: hidden;
+}
+
+.card-photo-link {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.card-photo-link:focus-visible {
+  z-index: 3;
+  outline: 3px solid var(--color-jet);
+  outline-offset: -5px;
+}
+
+.product-card .quick-add-bar {
+  position: static;
+  display: block;
+  padding: 0;
+  margin-top: 10px;
+  border-radius: 8px;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  box-shadow: none;
+}
+
+.quick-add-bar summary {
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.quick-add-bar .size-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  padding: 0 6px 6px;
+}
+
+.quick-add-bar .size-btn {
+  min-width: 0 !important;
+  min-height: 44px;
+  background: rgba(255, 255, 255, 0.12);
+}

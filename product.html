@@ -1240,6 +1240,8 @@
     }
 
 </style>
+  <link rel="stylesheet" href="storefront.css">
+  <script src="storefront.js"></script>
 </head>
 <body>
 
@@ -1359,14 +1361,13 @@
         <!-- Color -->
         <p class="selector-label">Colour: <span id="colorNameText" style="color: var(--color-charcoal)">Teal / White</span></p>
         <div class="color-swatches-row">
-          <button class="color-btn active" style="background-color: #1D594E;" onclick="selectColor('#1D594E', 'Teal / White', this)" title="Teal"></button>
-          <button class="color-btn" style="background-color: #EF5E4B;" onclick="selectColor('#EF5E4B', 'Coral / White', this)" title="Coral"></button>
+          <span class="color-btn active" style="background-color: #1D594E;" aria-hidden="true"></span>
         </div>
 
         <!-- Size -->
         <div class="size-label-row">
           <span class="selector-label">Size</span>
-          <button class="find-size-btn" onclick="openSizeModal()">
+          <button id="sizing-guide" class="find-size-btn" onclick="openSizeModal()">
             <span>📏 Find my size</span>
           </button>
         </div>
@@ -1471,11 +1472,11 @@
   <!-- ========================================================================
        INTERACTIVE "FIND YOUR SIZE" SIZING CALCULATOR MODAL
        ======================================================================== -->
-  <div id="sizeModalBackdrop" class="modal-backdrop" onclick="closeSizeModal()">
+  <div id="sizeModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Find your size" onclick="closeSizeModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
         <h2 style="font-size: 18px; font-weight: 900;">Find your size</h2>
-        <button class="modal-close-btn" onclick="closeSizeModal()">✕</button>
+        <button class="modal-close-btn" onclick="closeSizeModal()" aria-label="Close size calculator">✕</button>
       </div>
 
       <div class="modal-tabs">
@@ -1806,6 +1807,7 @@
       </div>
 
       <nav style="display: flex; flex-direction: column; overflow-y: auto;">
+        <a href="#search" class="mobile-nav-link" onclick="event.preventDefault(); closeMobileMenu(); openSearch()">Search shirts</a>
         <a href="shop.html" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>The Shop (12 Shirts)</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
@@ -1849,7 +1851,7 @@
   <script>
     let currentSize = 'M';
     let currentQty = 1;
-    let basePrice = 2890;
+    let selectedProduct;
     let fitPref = 'as_cut';
     let recommendedSize = 'XS';
     let toastTimeout = null;
@@ -1889,15 +1891,8 @@
       }
     } catch(e) {}
 
-    if (cartItems.length === 0) {
-      cartItems = [
-        { id: 'raye-01', slug: 'lido', name: 'Lido Stripe', size: 'M', price: 2890, stripeColor: '#1D594E', qty: 1 },
-        { id: 'raye-02', slug: 'sunday', name: 'Sunday Stripe', size: 'L', price: 2890, stripeColor: '#EF5E4B', qty: 1 }
-      ];
-      localStorage.setItem('raye_cart', JSON.stringify(cartItems));
-    }
 
-    let wishlistItems = ['raye-01', 'raye-02', 'raye-04'];
+    let wishlistItems = [];
     try {
       const savedWish = localStorage.getItem('raye_wishlist');
       if (savedWish) {
@@ -1907,7 +1902,6 @@
         }
       }
     } catch(e) {}
-    localStorage.setItem('raye_wishlist', JSON.stringify(wishlistItems));
 
     function updateNavbar() {
       const totalQty = cartItems.reduce((acc, item) => acc + item.qty, 0);
@@ -1939,17 +1933,6 @@
       document.getElementById('stageModel').style.display = view === 'model' ? 'flex' : 'none';
     }
 
-    function selectColor(hex, name, btn) {
-      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const textEl = document.getElementById('colorNameText');
-      if (textEl) textEl.textContent = name;
-      const g = document.getElementById('stageGarment');
-      if (g) g.style.backgroundColor = hex;
-      const ms = document.getElementById('stageModelShirt');
-      if (ms) ms.style.backgroundColor = hex;
-    }
-
     function selectPdpSize(s, btn) {
       currentSize = s;
       document.querySelectorAll('#pdpSizesRow .size-pill-btn').forEach(b => b.classList.remove('active'));
@@ -1959,7 +1942,7 @@
     function adjustQty(delta) {
       currentQty = Math.max(1, currentQty + delta);
       document.getElementById('qtyText').textContent = currentQty;
-      document.getElementById('btnPriceText').textContent = 'Rs. ' + (basePrice * currentQty).toLocaleString();
+      document.getElementById('btnPriceText').textContent = 'Rs. ' + (selectedProduct.price * currentQty).toLocaleString();
     }
 
     function toggleAccordion(id, btn) {
@@ -1970,19 +1953,8 @@
     }
 
     function addToBag() {
-      const existing = cartItems.find(item => item.id === 'raye-01' && item.size === currentSize);
-      if (existing) {
-        existing.qty += currentQty;
-      } else {
-        cartItems.push({
-          id: 'raye-01',
-          name: 'Lido Stripe',
-          size: currentSize,
-          price: basePrice,
-          stripeColor: '#1D594E',
-          qty: currentQty
-        });
-      }
+      const { slug, name, price, hex } = selectedProduct;
+      RayeStore.addToCart(cartItems, { id: slug, slug, name, price, stripeColor: hex, size: currentSize }, currentQty);
 
       updateNavbar();
 
@@ -1993,7 +1965,7 @@
         bag.classList.add('bounce');
       }
 
-      showToast(`✓ Added Lido Stripe (${currentQty}), size ${currentSize}`);
+      showToast(`✓ Added ${name} (${currentQty}), size ${currentSize}`);
       renderCart();
     }
 
@@ -2617,11 +2589,12 @@
     }
   };
 
-  (function initPDPFromURL() {
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get('slug') || 'lido';
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(location.search);
+    const requestedSlug = RayeStore.productSlug(params.get('slug'));
+    const slug = Object.hasOwn(PDP_PRODUCTS, requestedSlug) ? requestedSlug : 'lido';
     const p = PDP_PRODUCTS[slug];
-    if (!p) return;
+    selectedProduct = { ...p, slug };
 
     const kickerEl = document.querySelector('.pdp-kicker');
     const titleEl = document.querySelector('.pdp-title');
@@ -2648,8 +2621,20 @@
     const mPrice = document.getElementById('mobileBuyPrice'); if (mPrice) mPrice.textContent = 'Rs. ' + p.price.toLocaleString('en-PK');
     if (descEl) descEl.textContent = p.desc;
     if (colorTextEl) colorTextEl.textContent = p.colorName;
+    const swatch = document.querySelector('.color-swatches-row .color-btn');
+    swatch.style.backgroundColor = p.hex;
+    swatch.title = p.colorName;
+    const breadcrumbs = document.querySelector('.breadcrumbs');
+    breadcrumbs.querySelector('span').textContent = p.name;
+    const sleeveLink = breadcrumbs.querySelector('a:last-of-type');
+    const sleeveCategory = p.cat.startsWith('OVERSIZED') ? 'Oversized' : p.cat === 'LONG SLEEVE' ? 'Long sleeve' : 'Short sleeve';
+    sleeveLink.textContent = sleeveCategory;
+    sleeveLink.href = sleeveCategory === 'Oversized' ? 'shop.html' :
+      'shop.html?sleeve=' + (sleeveCategory === 'Long sleeve' ? 'long' : 'short');
+    adjustQty(0);
+    if (location.hash === '#sizing-guide') openSizeModal();
     document.title = `${p.name} — Rayé Striped Shirts`;
-  })();
+  });
   </script>
 
   <script>

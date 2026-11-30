@@ -1529,6 +1529,8 @@
     }
 
 </style>
+  <link rel="stylesheet" href="storefront.css">
+  <script src="storefront.js"></script>
 </head>
 
 <body>
@@ -1621,22 +1623,10 @@
     // CART STATE & ENGINE
     // // ponytail: LocalStorage synced state, zero external dependencies
     // ========================================================================
-    const FREE_SHIP_THRESHOLD = 3000;
-    const PROMO_CODES = {
-      'RAYE10': { type: 'pct', value: 10, label: '10% off' },
-      'SALTAIR': { type: 'ship', value: 0, label: 'Free delivery' }
-    };
+    const FREE_SHIP_THRESHOLD = RayeStore.freeDeliveryThreshold;
+    const PROMO_CODES = RayeStore.promos;
 
     // Normalizer for IDs
-    function normalizeSlug(id) {
-      const map = {
-        'raye-01': 'lido', 'raye-02': 'sunday', 'raye-03': 'harbour',
-        'raye-04': 'clay', 'raye-05': 'butter', 'raye-06': 'marina',
-        'raye-07': 'pistachio', 'raye-08': 'rust', 'raye-09': 'seafoam',
-        'raye-10': 'midnight', 'raye-11': 'tangerine', 'raye-12': 'ink'
-      };
-      return map[id] || id;
-    }
 
     let cart = [];
     try {
@@ -1646,21 +1636,13 @@
         if (Array.isArray(parsed) && parsed.length > 0) {
           cart = parsed.map(item => ({
             ...item,
-            slug: normalizeSlug(item.slug || item.id),
-            id: normalizeSlug(item.slug || item.id)
+            slug: RayeStore.productSlug(item.slug || item.id),
+            id: RayeStore.productSlug(item.slug || item.id)
           }));
         }
       }
     } catch(e) {}
 
-    // Seed default items if empty so user always sees a live, populated cart
-    if (cart.length === 0) {
-      cart = [
-        { slug: 'lido', id: 'lido', name: 'Lido Stripe', price: 2890, size: 'M', color: 'Teal / Cream', hex: '#0e4f4b', qty: 1 },
-        { slug: 'sunday', id: 'sunday', name: 'Sunday Stripe', price: 2890, size: 'L', color: 'Coral / Cream', hex: '#ff6b4a', qty: 1 }
-      ];
-      localStorage.setItem('raye_cart', JSON.stringify(cart));
-    }
     let activePromo = localStorage.getItem('raye_promo') || null;
 
     function saveCart() {
@@ -1765,20 +1747,9 @@
         return;
       }
 
-      const subtotal = cart.reduce((acc, item) => acc + (item.price * (item.qty || 1)), 0);
-      const freeLeft = Math.max(0, FREE_SHIP_THRESHOLD - subtotal);
-      const freePct = Math.min(100, Math.round((subtotal / FREE_SHIP_THRESHOLD) * 100));
-
-      let discount = 0;
-      let shipping = subtotal >= FREE_SHIP_THRESHOLD ? 0 : 80;
-
-      if (activePromo && PROMO_CODES[activePromo]) {
-        const p = PROMO_CODES[activePromo];
-        if (p.type === 'pct') discount = Math.round(subtotal * (p.value / 100));
-        if (p.type === 'ship') shipping = 0;
-      }
-
-      const total = Math.max(0, subtotal - discount + shipping);
+      const { subtotal, discount, shipping, total } = RayeStore.totals(cart, activePromo);
+      const freeLeft = activePromo === 'SALTAIR' ? 0 : Math.max(0, FREE_SHIP_THRESHOLD - subtotal);
+      const freePct = freeLeft === 0 ? 100 : subtotal / FREE_SHIP_THRESHOLD * 100;
 
       container.innerHTML = `
         <!-- Free Shipping Meter -->
@@ -2000,6 +1971,7 @@
       </div>
 
       <nav style="display: flex; flex-direction: column; overflow-y: auto;">
+        <a href="#search" class="mobile-nav-link" onclick="event.preventDefault(); closeMobileMenu(); openSearch()">Search shirts</a>
         <a href="shop.html" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>The Shop (12 Shirts)</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
