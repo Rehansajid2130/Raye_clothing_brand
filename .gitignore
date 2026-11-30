@@ -1,22 +1,45 @@
-# Dependencies
+# ==============================================================================
+# Rayé Clothing Brand Storefront - .gitignore
+# Rules for files, directories, and artifacts that should not be tracked by Git
+# ==============================================================================
+
+# 1. Dependencies & Package Managers
 node_modules/
 .pnp
 .pnp.js
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
 
-# Production & Build Outputs
+# 2. Production, Build & Framework Outputs
 dist/
 build/
-.next/
 out/
+.next/
+.nuxt/
+.output/
+.turbo/
+.cache/
+.parcel-cache/
 
-# Environment Variables & Secrets
+# 3. Hosting & Deployment CLI Metadata (Vercel & Netlify)
+.vercel/
+.netlify/
+
+# 4. Environment Variables, Secrets & Certificates
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+*.p12
 
-# Logs
+# 5. Logs & Debugging
 logs/
 *.log
 npm-debug.log*
@@ -25,30 +48,53 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# System & OS Files
+# 6. Temporary, Scratch & Local Experimentation Files
+scratch/
+tmp/
+temp/
+*.tmp
+*.bak
+*~
+
+# 7. Testing, Coverage & Reports
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+.cypress-cache/
+
+# 8. Operating System Junk
+# macOS
 .DS_Store
 .DS_Store?
 ._*
 .Spotlight-V100
 .Trashes
-ehthumbs.db
-Thumbs.db
-desktop.ini
 
-# IDE & Editor Configurations
+# Windows
+[Tt]humbs.db
+[Tt]humbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+
+# 9. IDEs & Editor Configurations
 .idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+*.sublime-project
+*.sublime-workspace
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
 
-# Temporary & Scratch Files
-scratch/
-tmp/
-temp/
-*.tmp
-
+# 10. Git Merge / Rebase Artifacts
+*.orig
+*.rej
