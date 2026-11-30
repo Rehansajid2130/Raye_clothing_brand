@@ -1261,7 +1261,8 @@
     /* Product Visual Area with Hover Model Swap */
     .card-visual {
       position: relative;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 1 / 1.12;
+      max-height: 330px;
       background-color: #F4EFE6;
       overflow: hidden;
       display: flex;
@@ -1435,7 +1436,8 @@
 
     .skeleton-visual {
       position: relative;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 1 / 1.12;
+      max-height: 330px;
       background: #F4EFE6;
       overflow: hidden;
       display: flex;
@@ -4002,7 +4004,7 @@
           <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
             <label style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;">Phone
               Number</label>
-            <input type="tel" id="trackPhoneInput" value="+880 1711 000000" required
+            <input type="tel" id="trackPhoneInput" value="+92 300 1234567" required
               style="padding: 10px 14px; border: 1.5px solid var(--color-jet); border-radius: 8px; font-weight: 700; font-size: 13px; background: #fff;">
           </div>
           <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
@@ -4278,64 +4280,52 @@
   </div>
 
   <!-- Mobile Navigation Drawer -->
-  <div id="mobileMenuBackdrop" class="drawer-backdrop" onclick="handleBackdropClick(event, 'mobileMenuBackdrop')"
-    role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileMenuBackdrop" class="drawer-backdrop" onclick="handleBackdropClick(event, 'mobileMenuBackdrop')" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <aside class="mobile-menu-drawer" onclick="event.stopPropagation()">
-      <div class="drawer-header" style="background: var(--color-coral); border-bottom: 2px solid var(--color-jet);">
-        <span
-          style="font-family: var(--font-serif); font-style: italic; font-size: 26px; font-weight: 700; color: var(--color-jet);">Rayé</span>
-        <button class="drawer-close" onclick="closeMobileMenu()" aria-label="Close menu">✕</button>
+      <div class="drawer-header" style="background: var(--color-coral, var(--coral, #FF6B4A)); border-bottom: 2px solid var(--color-jet, var(--ink, #17130F)); display: flex; align-items: center; justify-content: space-between; padding: 16px 20px;">
+        <span style="font-family: var(--font-serif, serif); font-style: italic; font-size: 26px; font-weight: 700; color: var(--color-jet, var(--ink, #17130F));">Rayé</span>
+        <button class="drawer-close" onclick="closeMobileMenu()" aria-label="Close menu" style="width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--color-jet, var(--ink, #17130F)); background: var(--color-cream, var(--cream, #FBF6EE)); font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
       </div>
 
-      <nav style="display: flex; flex-direction: column;">
+      <nav style="display: flex; flex-direction: column; overflow-y: auto;">
         <a href="shop.html" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>The Shop (12 Shirts)</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
         <a href="shop.html?badge=new" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>New in (The Edit 02)</span>
-          <span
-            style="font-size: 10px; font-weight: 800; background: var(--color-pine); color: #fff; padding: 2px 6px; border-radius: 9999px;">NEW</span>
+          <span style="font-size: 10px; font-weight: 800; background: var(--color-teal, var(--teal, #0E4F4B)); color: #fff; padding: 2px 6px; border-radius: 9999px;">NEW</span>
         </a>
         <a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>Saved Shirts (Favorites)</span>
-          <span id="mobileWishCount"
-            style="font-size: 10px; font-weight: 800; background: var(--color-coral); color: #fff; padding: 2px 7px; border-radius: 9999px;">3</span>
+          <span id="mobileWishCount" style="font-size: 11px; font-weight: 800; background: var(--color-butter, #F7E5A9); color: var(--color-jet, #17130F); padding: 2px 8px; border-radius: 9999px; border: 1px solid var(--color-jet, #17130F);">0</span>
         </a>
-        <a href="product.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+        <a href="cart.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+          <span>Shopping Bag</span>
+          <span id="mobileBagCount" style="font-size: 11px; font-weight: 800; background: var(--color-jet, #17130F); color: #fff; padding: 2px 8px; border-radius: 9999px;">0</span>
+        </a>
+        <a href="product.html?slug=lido" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>Featured: Lido Stripe</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
-        <a href="product.html#sizing" class="mobile-nav-link" onclick="closeMobileMenu()">
-          <span>Find Your Size</span>
-          <span style="font-size: 11px; color: var(--color-coral); font-weight: 800;">Calculator</span>
+        <a href="about.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+          <span>Our Story & Craft</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
-        <a href="index.html#why-raye" class="mobile-nav-link" onclick="closeMobileMenu()">
-          <span>Why Rayé (Cotton-Linen)</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
+        <a href="journal.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+          <span>Journal (Behind the Weave)</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
-        <a href="index.html#polaroids" class="mobile-nav-link" onclick="closeMobileMenu()">
-          <span>Journal & Gallery</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
+        <a href="account.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+          <span>Account & Orders</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="help.html" class="mobile-nav-link" onclick="closeMobileMenu()">
+          <span>Help & Delivery FAQs</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
       </nav>
-
-      <div style="margin-top: auto; padding: 20px; border-top: 1.5px solid var(--color-jet); background: #FFFFFF;">
-        <p style="font-size: 11px; font-weight: 800; color: var(--color-charcoal); margin-bottom: 6px;">NEED SIZING
-          ADVICE?</p>
-        <a href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer"
-          style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--color-pine); text-decoration: none;">
-          <span>💬 WhatsApp: +880 1700 000000</span>
-        </a>
-      </div>
     </aside>
   </div>
 

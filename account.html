@@ -937,6 +937,154 @@
       }
     }
 
+
+    /* ==========================================================================
+       RAYÉ UNIFIED NAVBAR & SEARCH MODAL STYLING
+       ========================================================================== */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn, .round-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--color-pine, var(--teal, #0E4F4B));
+      border: 1.5px solid var(--color-jet, var(--ink, #17130F));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #FFFFFF;
+      position: relative;
+      text-decoration: none;
+      transition: transform 0.22s ease, background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover, .round-btn:hover {
+      transform: scale(1.1);
+      background-color: #1D594E;
+    }
+    .bag-pill-btn {
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      background-color: var(--color-jet, var(--ink, #17130F));
+      color: var(--color-cream, var(--cream, #FBF6EE));
+      border: 1.5px solid var(--color-jet, var(--ink, #17130F));
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 2px 2px 0px var(--color-jet, var(--ink, #17130F));
+      transition: transform 0.22s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .bag-pill-btn:hover {
+      transform: translate3d(0, -2px, 0);
+      box-shadow: 3px 3px 0px var(--color-jet, var(--ink, #17130F));
+    }
+    .nav-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--color-coral, var(--coral, #FF6B4A));
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-jet, var(--ink, #17130F));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 20, 12, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 80px;
+    }
+    .search-modal-backdrop.open {
+      display: flex;
+    }
+    .search-box-card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--color-cream, var(--cream, #FBF6EE));
+      border: 2px solid var(--color-jet, var(--ink, #17130F));
+      border-radius: 16px;
+      box-shadow: 4px 6px 0px var(--color-jet, var(--ink, #17130F));
+      overflow: hidden;
+    }
+    .search-input-header {
+      padding: 16px 20px;
+      border-bottom: 1.5px solid var(--color-jet, var(--ink, #17130F));
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+    }
+    .search-field {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-jet, var(--ink, #17130F));
+      background: transparent;
+    }
+    .search-results-list {
+      max-height: 380px;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      color: var(--color-jet, var(--ink, #17130F));
+      transition: all 0.15s;
+    }
+    .search-result-item:hover {
+      background: #FFFFFF;
+      border-color: var(--color-jet, var(--ink, #17130F));
+      box-shadow: 2px 2px 0px var(--color-jet, var(--ink, #17130F));
+    }
+    .swatch-btn {
+      padding: 4px 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--color-jet, var(--ink, #17130F));
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--color-jet, var(--ink, #17130F));
+      transition: all 0.15s ease;
+    }
+    .swatch-btn:hover {
+      background: var(--color-butter, var(--butter, #F7E5A9));
+      transform: scale(1.05);
+    }
+
 </style>
 </head>
 
@@ -948,48 +1096,61 @@
 
   <!-- Sticky Navbar -->
   <header class="navbar">
-    
-    <!-- Mobile Hamburger Button -->
     <div class="nav-brand-group">
-      <button class="mobile-menu-btn" onclick="openMobileMenu()" aria-label="Open mobile menu">
-        
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-        <line x1="3" y1="6" x2="21" y2="6" />
-        <line x1="3" y1="12" x2="21" y2="12" />
-        <line x1="3" y1="18" x2="21" y2="18" />
-      </svg>
-    
+      <!-- Mobile Hamburger Button -->
+      <button class="icon-btn mobile-menu-btn" onclick="openMobileMenu()" aria-label="Open mobile menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
       </button>
-      <a href="index.html" class="nav-brand" aria-label="Rayé Home">Rayé</a>
+
+      <!-- Brand Mark -->
+      <a href="index.html" class="nav-logo" aria-label="Rayé Home">Rayé</a>
     </div>
 
-    <nav aria-label="Main Navigation">
-      <ul class="nav-links">
-        <li><a href="shop.html">Shop</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="journal.html">Journal</a></li>
-        <li><a href="help.html">Help</a></li>
-      </ul>
+    <!-- Desktop Navigation Links -->
+    <nav class="nav-links" aria-label="Navigation">
+      <a href="shop.html" class="nav-link ">Shop</a>
+      <a href="about.html" class="nav-link ">About</a>
+      <a href="journal.html" class="nav-link ">Journal</a>
+      <a href="help.html" class="nav-link ">Help</a>
     </nav>
 
-    <div class="nav-tools">
-      <a href="account.html" class="round-btn nav-account-btn" aria-label="Account" title="Account">
+    <div class="nav-actions">
+      <!-- Search Button -->
+      <button class="icon-btn nav-search-btn" onclick="openSearch()" aria-label="Search catalog" title="Search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+      </button>
+
+      <!-- Account & Order Tracking Button -->
+      <a href="account.html" class="icon-btn nav-account-btn active" aria-label="Account & orders" title="Account">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
           <circle cx="12" cy="7" r="4" />
           <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
         </svg>
       </a>
-      <a href="wishlist.html" class="round-btn" aria-label="Saved shirts" title="Saved shirts">
+
+      <!-- Wishlist / Saved Shirts Page Link with Dynamic Badge -->
+      <a href="wishlist.html" class="icon-btn " aria-label="Saved shirts" title="Saved shirts" id="wishlistNavBtn">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
+        <span id="wishlistBadge" class="nav-badge" style="display: none;">0</span>
       </a>
-      <a href="cart.html" class="round-btn" style="background: var(--ink); color: var(--cream);" aria-label="Shopping bag" title="Shopping bag">
+
+      <!-- Dynamic Bag Pill Button -->
+      <a href="cart.html" id="bagBtn" class="bag-pill-btn " aria-label="Shopping bag" title="Shopping Bag">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
           <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
           <line x1="3" y1="6" x2="21" y2="6" />
           <path d="M16 10a4 4 0 01-8 0" />
         </svg>
+        <span id="bagCount">Bag (0)</span>
       </a>
     </div>
   </header>
@@ -1242,11 +1403,11 @@
         </a>
         <a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>Saved Shirts (Favorites)</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          <span id="mobileWishCount" style="font-size: 11px; font-weight: 800; background: var(--color-butter, #F7E5A9); color: var(--color-jet, #17130F); padding: 2px 8px; border-radius: 9999px; border: 1px solid var(--color-jet, #17130F);">0</span>
         </a>
         <a href="cart.html" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>Shopping Bag</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          <span id="mobileBagCount" style="font-size: 11px; font-weight: 800; background: var(--color-jet, #17130F); color: #fff; padding: 2px 8px; border-radius: 9999px;">0</span>
         </a>
         <a href="product.html?slug=lido" class="mobile-nav-link" onclick="closeMobileMenu()">
           <span>Featured: Lido Stripe</span>
@@ -1269,11 +1430,6 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
       </nav>
-
-      <div style="margin-top: auto; padding: 20px; border-top: 1.5px solid rgba(23, 19, 15, 0.15); background: var(--color-paper, var(--paper, #F4ECDF));">
-        <p style="font-size: 11px; font-weight: 700; color: var(--color-charcoal, var(--ink-2, #4A423A)); margin-bottom: 6px;">SLOW LIVING · WOVEN in Pakistan</p>
-        <span style="font-size: 11px; font-weight: 600; color: var(--color-charcoal, var(--ink-2, #4A423A));">Karachi · Lahore · Islamabad</span>
-      </div>
     </aside>
   </div>
   
@@ -1295,6 +1451,164 @@
     }
   </script>
   
+
+  <!-- Search Dropdown Modal -->
+  <div id="searchModalBackdrop" class="search-modal-backdrop"
+    onclick="handleBackdropClick(event, 'searchModalBackdrop')" role="dialog" aria-modal="true"
+    aria-label="Search catalog">
+    <div class="search-box-card" onclick="event.stopPropagation()">
+      <div class="search-input-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+        <input type="text" id="searchInput" class="search-field"
+          placeholder="Search 12 striped shirts, colors, sleeves..." oninput="handleSearch(this.value)"
+          autocomplete="off">
+        <button class="drawer-close" onclick="closeSearch()" aria-label="Close search">✕</button>
+      </div>
+
+      <!-- Quick Search Filter Chips -->
+      <div style="padding: 10px 16px; display: flex; gap: 6px; flex-wrap: wrap; background: #FAF7F0; border-bottom: 1.5px solid rgba(20,20,12,0.08);">
+        <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; align-self: center; margin-right: 4px; color: var(--color-charcoal, #4A4A3E);">Trending:</span>
+        <button class="swatch-btn" onclick="setSearchQuery('Lido')">Lido</button>
+        <button class="swatch-btn" onclick="setSearchQuery('Teal')">Teal</button>
+        <button class="swatch-btn" onclick="setSearchQuery('Short sleeve')">Short sleeve</button>
+        <button class="swatch-btn" onclick="setSearchQuery('Long sleeve')">Long sleeve</button>
+        <button class="swatch-btn" onclick="setSearchQuery('Sale')">Sale</button>
+      </div>
+
+      <!-- Search Results Dynamic Feed -->
+      <div id="searchResultsList" class="search-results-list"></div>
+    </div>
+  </div>
+
+<script>
+
+    const RAYE_CATALOG = [
+      { id: 'lido', name: 'Lido Stripe', price: 2890, tag: 'Short sleeve · Teal / Cream', img: 'images/shirt-lido.jpg' },
+      { id: 'sunday', name: 'Sunday Stripe', price: 2890, tag: 'Short sleeve · Coral / Cream', img: 'images/shirt-sunday.jpg' },
+      { id: 'harbour', name: 'Harbour Stripe', price: 2690, tag: 'Long sleeve · Navy / Bone', img: 'images/shirt-harbour.jpg' },
+      { id: 'palma', name: 'Palma Stripe', price: 2990, tag: 'Short sleeve · Olive / White', img: 'images/shirt-palma.jpg' },
+      { id: 'marin', name: 'Marin Stripe', price: 3190, tag: 'Long sleeve · Forest / Cream', img: 'images/shirt-marin.jpg' },
+      { id: 'shore', name: 'Shore Stripe', price: 2790, tag: 'Short sleeve · Sky / Cream', img: 'images/shirt-shore.jpg' },
+      { id: 'riviera', name: 'Riviera Stripe', price: 2990, tag: 'Short sleeve · Rust / Sand', img: 'images/shirt-riviera.jpg' },
+      { id: 'cadiz', name: 'Cadiz Stripe', price: 3290, tag: 'Long sleeve · Ochre / Bone', img: 'images/shirt-cadiz.jpg' },
+      { id: 'porthmeor', name: 'Porthmeor Stripe', price: 2890, tag: 'Short sleeve · Terracotta / Cream', img: 'images/shirt-porthmeor.jpg' },
+      { id: 'breton', name: 'Classic Breton', price: 2490, tag: 'Long sleeve · Ecru / Navy', img: 'images/shirt-breton.jpg' },
+      { id: 'soller', name: 'Sóller Stripe', price: 3090, tag: 'Short sleeve · Mustard / Cream', img: 'images/shirt-soller.jpg' },
+      { id: 'cabana', name: 'Cabana Stripe', price: 2990, tag: 'Short sleeve · Sage / White', img: 'images/shirt-cabana.jpg' }
+    ];
+
+
+  // Universal Navbar Sync & Actions Engine
+  function updateNavbar() {
+    try {
+      const cart = JSON.parse(localStorage.getItem('raye_cart') || '[]');
+      const totalQty = cart.reduce((acc, item) => acc + (item.qty || 1), 0);
+      const bagCountEl = document.getElementById('bagCount');
+      if (bagCountEl) bagCountEl.textContent = 'Bag (' + totalQty + ')';
+      const mobileBagEl = document.getElementById('mobileBagCount');
+      if (mobileBagEl) mobileBagEl.textContent = totalQty;
+
+      const wishlist = JSON.parse(localStorage.getItem('raye_wishlist') || '[]');
+      const wishBadgeEl = document.getElementById('wishlistBadge');
+      if (wishBadgeEl) {
+        if (wishlist.length > 0) {
+          wishBadgeEl.textContent = wishlist.length;
+          wishBadgeEl.style.display = 'flex';
+        } else {
+          wishBadgeEl.style.display = 'none';
+        }
+      }
+      const mobileWishEl = document.getElementById('mobileWishCount');
+      if (mobileWishEl) mobileWishEl.textContent = wishlist.length;
+    } catch (e) {}
+  }
+
+  function openMobileMenu() {
+    const el = document.getElementById('mobileMenuBackdrop');
+    if (el) el.classList.add('open');
+  }
+
+  function closeMobileMenu() {
+    const el = document.getElementById('mobileMenuBackdrop');
+    if (el) el.classList.remove('open');
+  }
+
+  function openSearch() {
+    const el = document.getElementById('searchModalBackdrop');
+    if (el) {
+      el.classList.add('open');
+      setTimeout(() => {
+        const inp = document.getElementById('searchInput');
+        if (inp) {
+          inp.value = '';
+          inp.focus();
+        }
+        if (typeof renderSearchResults === 'function') {
+          renderSearchResults('');
+        }
+      }, 80);
+    } else {
+      window.location.href = 'shop.html?search=true';
+    }
+  }
+
+  function closeSearch() {
+    const el = document.getElementById('searchModalBackdrop');
+    if (el) el.classList.remove('open');
+  }
+
+  function setSearchQuery(q) {
+    const inp = document.getElementById('searchInput');
+    if (inp) {
+      inp.value = q;
+      handleSearch(q);
+    }
+  }
+
+  function handleSearch(query) {
+    const list = document.getElementById('searchResultsList');
+    if (!list) return;
+    const q = (query || '').toLowerCase().trim();
+    const catalog = typeof PRODUCTS !== 'undefined' ? PRODUCTS : (typeof RAYE_CATALOG !== 'undefined' ? RAYE_CATALOG : []);
+    const filtered = q ? catalog.filter(p => (p.name && p.name.toLowerCase().includes(q)) || (p.tag && p.tag.toLowerCase().includes(q)) || (p.category && p.category.toLowerCase().includes(q))) : catalog.slice(0, 4);
+
+    if (filtered.length === 0) {
+      list.innerHTML = '<div style="padding: 20px; text-align: center; font-size: 13px; color: var(--color-charcoal, #4A4A3E);">No shirts found matching "' + query + '". Try "Lido" or "Teal".</div>';
+      return;
+    }
+
+    list.innerHTML = filtered.map(p => {
+      const slug = p.slug || p.id || 'lido';
+      const img = p.img || 'images/shirt-lido.jpg';
+      const price = p.price || 2890;
+      const tag = p.tag || 'Summer Cotton-Linen';
+      return '<a href="product.html?slug=' + slug + '" class="search-result-item">' +
+        '<div style="display: flex; align-items: center; gap: 12px;">' +
+          '<img src="' + img + '" alt="' + p.name + '" style="width: 44px; height: 52px; object-fit: cover; border-radius: 6px; border: 1px solid var(--color-jet, #17130F);">' +
+          '<div>' +
+            '<h4 style="font-size: 14px; font-weight: 800; margin: 0 0 2px;">' + p.name + '</h4>' +
+            '<p style="font-size: 11px; color: var(--color-charcoal, #4A4A3E); margin: 0;">' + tag + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<span style="font-family: var(--font-display, inherit); font-weight: 800; font-size: 13px;">Rs. ' + price.toLocaleString('en-PK') + '</span>' +
+      '</a>';
+    }).join('');
+  }
+
+  function handleBackdropClick(event, id) {
+    if (event.target && event.target.id === id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', updateNavbar);
+  window.addEventListener('storage', updateNavbar);
+
+</script>
 </body>
 </html>
 
