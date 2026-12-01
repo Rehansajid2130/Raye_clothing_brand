@@ -66,6 +66,8 @@ const RayeAdminSync = (() => {
       try {
         remote = await request('PATCH', { revision: remote.revision, ...changes });
         paint('Connected to the shared store.');
+        try { localStorage.setItem('raye:shared-store-revision', String(remote.revision)); }
+        catch { /* Other storefront tabs can pick up the change through polling. */ }
       } catch (error) {
         paint(error.message);
         try { remote = await request('GET'); } catch { /* Keep the last confirmed snapshot. */ }

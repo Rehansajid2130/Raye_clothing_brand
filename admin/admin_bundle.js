@@ -10560,12 +10560,20 @@ Error generating stack: ` + e17.message + `
     } })] })] }, e15.code)), (0, G.jsxs)(`button`, { type: `button`, className: `code code--add`, "data-in": true, onClick: () => S(`promos?new=1`), children: [(0, G.jsx)(K, { name: `plus`, size: 22 }), (0, G.jsx)(`b`, { children: `New code` }), (0, G.jsx)(`small`, { children: `A % off or free delivery` })] })] }), (0, G.jsxs)(`div`, { className: `promo-row`, children: [(0, G.jsxs)(Z, { className: `dropc`, tone: `teal`, title: `Drop 03 \xB7 Rust Bengal`, sub: `${H(l2.slug)} left`, tools: (0, G.jsx)(`a`, { className: `ibtn ibtn--on-dark`, href: `#/products/rust`, "aria-label": `Stock for Rust Bengal`, title: `Stock`, children: (0, G.jsx)(K, { name: `out` }) }), children: [(0, G.jsx)(`div`, { className: `clock`, role: `timer`, "aria-label": `Time until the drop closes`, children: p2.map(([e15, t3]) => (0, G.jsxs)(`span`, { children: [(0, G.jsx)(`b`, { className: `num`, children: String(t3).padStart(2, `0`) }), (0, G.jsx)(`small`, { children: e15 })] }, e15)) }), (0, G.jsxs)(`p`, { className: `dropc__bar`, children: [(0, G.jsxs)(`span`, { children: [`Sold `, Ze2(), ` of `, M2.batch] }), (0, G.jsx)(`span`, { className: `meter meter--on-dark`, children: (0, G.jsx)(`span`, { className: `meter__fill tone--sand`, style: { transform: `scaleX(${Ze2() / M2.batch})` } }) })] }), (0, G.jsx)(`span`, { className: `sizes-mini sizes-mini--dark`, children: p.map((e15) => {
       let t3 = B2(l2.slug)[e15];
       return (0, G.jsxs)(`i`, { className: t3 === 0 ? `is-out` : t3 <= 3 ? `is-low` : ``, children: [e15, ` \xB7 `, t3] }, e15);
-    }) })] }), (0, G.jsxs)(Z, { className: `bannerc`, title: `Top bar messages`, sub: `The shop rotates these every few seconds`, children: [
+    }) })] }), (0, G.jsxs)(Z, { className: `bannerc`, title: `Top bar messages`, sub: `Shown at the top of storefront pages`, children: [
       (0, G.jsxs)(`div`, {
         style: { display: `flex`, alignItems: `center`, justifyContent: `space-between`, gap: 12 },
-        children: [`Show promotion in navbar`, (0, G.jsx)(ft2, {
+        children: [`Show announcement bar`, (0, G.jsx)(ft2, {
+          on: P2.settings?.showAnnouncementBar !== false,
+          label: `Show announcement bar`,
+          onChange: (showAnnouncementBar) => Ue2({ showAnnouncementBar })
+        })]
+      }),
+      (0, G.jsxs)(`div`, {
+        style: { display: `flex`, alignItems: `center`, justifyContent: `space-between`, gap: 12 },
+        children: [`Show promo code in announcement bar`, (0, G.jsx)(ft2, {
           on: P2.settings?.showNavbarPromotion !== false,
-          label: `Show promotion in navbar`,
+          label: `Show promo code in announcement bar`,
           onChange: (showNavbarPromotion) => Ue2({ showNavbarPromotion })
         })]
       }),
@@ -10696,7 +10704,7 @@ Error generating stack: ` + e17.message + `
     if (remote) {
       const promoAdded = Object.keys(remote.promos).filter(code => !Object.hasOwn(me.promos, code));
       const { price, stock, promos, status, promoUses } = remote;
-      P2 = { ...P2, price, stock, promos, status, promoUses, promoAdded, settings: { ...P2.settings, ...remote.settings } };
+      P2 = { ...P2, price, stock, promos, status, promoUses, promoAdded, settings: { ...P2.settings, showAnnouncementBar: true, showNavbarPromotion: true, ...remote.settings } };
     } else {
       P2 = Oe2();
     }

@@ -45,6 +45,7 @@ const RayeData = (() => {
   }
 
   function announcementMessages(settings, code) {
+    if (settings?.showAnnouncementBar === false) return [];
     const messages = ['Free delivery on standard orders over Rs. 3,000'];
     if (settings?.cod !== false) messages.push('Cash on delivery across Pakistan');
     if (settings?.showNavbarPromotion !== false && code && code.active !== false) {

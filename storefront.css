@@ -123,12 +123,13 @@
 
 html:has(.raye-chrome) {
   scrollbar-gutter: stable;
-  scroll-padding-top: 92px;
+  scroll-padding-top: 64px;
 }
 
 body:has(> .raye-chrome) { overflow-x: clip !important; }
 
 .raye-chrome {
+  --announcement-height: 28px;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -136,10 +137,17 @@ body:has(> .raye-chrome) { overflow-x: clip !important; }
   width: 100%;
 }
 
+/* Let the bar scroll out before the navbar sticks, keeping the header in flow. */
+.raye-chrome:has(.raye-announcement:not([hidden])) {
+  top: calc(-1 * var(--announcement-height));
+}
+
+.raye-announcement[hidden] { display: none; }
+
 .raye-announcement {
   display: grid;
   place-items: center;
-  height: 28px;
+  height: var(--announcement-height);
   padding-inline: 10px;
   background: #17130f;
   color: #fbf6ee;
@@ -151,7 +159,7 @@ body:has(> .raye-chrome) { overflow-x: clip !important; }
 }
 
 header.raye-nav.navbar {
-  --nav-coral: #ef5e4b;
+  --nav-coral: #ff6b4a;
   --nav-ink: #17130f;
   --nav-pine: #0e4f4b;
   --nav-cream: #fbf6ee;
@@ -262,7 +270,7 @@ header.raye-nav.navbar {
 }
 
 @media (max-width: 820px) {
-  html:has(.raye-chrome) { scroll-padding-top: 84px; }
+  html:has(.raye-chrome) { scroll-padding-top: 56px; }
   header.raye-nav.navbar {
     display: flex !important;
     justify-content: space-between;

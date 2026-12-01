@@ -32,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, [totalItems]);
 
   return (
-    <header className="sticky top-0 z-40 h-[68px] bg-[#EF5E4B] border-b-[1.5px] border-[#14140C] flex items-center px-4 md:px-8 justify-between select-none">
+    <header className="sticky top-0 z-40 h-[68px] bg-[#ff6b4a] border-b-[1.5px] border-[#14140C] flex items-center px-4 md:px-8 justify-between select-none">
       {/* Left Navigation Links */}
       <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-6">
         <a

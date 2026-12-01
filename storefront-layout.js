@@ -88,26 +88,32 @@ const RayeLayout = (() => {
   }
 
   function header(script) {
-    mount(script, RayeHeader);
+    setupAnnouncements(mount(script, RayeHeader));
     syncCurrentLinks();
     updateBadges();
   }
 
-  function setupAnnouncements() {
-    const label = document.querySelector('.raye-announcement span');
-    if (!label) return;
+  function setupAnnouncements(chrome) {
+    const bar = chrome.querySelector('.raye-announcement');
+    const label = bar.querySelector('span');
     let index = 0;
-    function show() {
-      const messages = RayeData.announcements();
-      index %= messages.length;
-      RayeMotion.updateText(label, messages[index]);
+    let messages;
+
+    function refreshMessages() {
+      const next = RayeData.announcements();
+      if (messages && messages.length === next.length && messages.every((message, i) => message === next[i])) return;
+      messages = next;
+      index = 0;
+      bar.hidden = messages.length === 0;
+      if (!bar.hidden) RayeMotion.updateText(label, messages[index]);
     }
-    show();
-    RayeData.onChange(() => { index = 0; show(); });
+
+    refreshMessages();
+    RayeData.onChange(refreshMessages);
     setInterval(() => {
-      if (document.hidden) return;
-      index += 1;
-      show();
+      if (document.hidden || window.scrollY > 0 || messages.length < 2) return;
+      index = (index + 1) % messages.length;
+      RayeMotion.updateText(label, messages[index]);
     }, 4500);
   }
 
@@ -224,11 +230,11 @@ const RayeLayout = (() => {
   document.addEventListener('DOMContentLoaded', () => {
     setupDialogs();
     setupNavigation();
-    setupAnnouncements();
     updateBadges();
     requestAnimationFrame(setupTextReveals);
     window.addEventListener('storage', event => {
       if (['raye_cart', 'raye_wishlist', null].includes(event.key)) updateBadges();
+      if (event.key === 'raye:shared-store-revision') RayeData.refresh();
     });
     RayeData.refresh();
     window.addEventListener('focus', RayeData.refresh);

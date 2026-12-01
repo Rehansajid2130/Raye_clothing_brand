@@ -127,7 +127,7 @@ function updateAdmin(state, change) {
     if (!statusOptions.has(status)) throw problem(400, 'Invalid order status.');
     if (state.orders.some(order => order.id === id)) state.status[id] = status;
   }
-  for (const setting of [...payments.values(), 'showNavbarPromotion']) {
+  for (const setting of [...payments.values(), 'showNavbarPromotion', 'showAnnouncementBar']) {
     if (typeof change.settings?.[setting] === 'boolean') (state.settings ??= {})[setting] = change.settings[setting];
   }
 }
