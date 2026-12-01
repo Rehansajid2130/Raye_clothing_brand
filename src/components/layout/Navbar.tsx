@@ -82,15 +82,15 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
       </div>
 
-      {/* Center Brand Logo: Rayé in Serif Italic Script */}
+      {/* Center Brand Logo: Tulips in Serif Italic Script */}
       <div className="absolute left-1/2 transform -translate-x-1/2">
         <a
           href="/"
           className="font-serif italic font-semibold text-[32px] md:text-[36px] tracking-tight text-[#14140C] hover:opacity-90 transition-opacity"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-          aria-label="Rayé Home"
+          aria-label="Tulips Home"
         >
-          Rayé
+          Tulips
         </a>
       </div>
 

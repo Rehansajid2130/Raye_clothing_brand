@@ -110,7 +110,7 @@ export const FindYourSizeModal: React.FC<FindYourSizeModalProps> = ({
                   <line x1="30" y1="70" x2="32" y2="102" stroke="#14140C" strokeWidth="2.5" strokeLinecap="round" />
                 </svg>
                 <span className="text-[9px] font-black uppercase tracking-wider text-[#14140C] mt-1">
-                  RAYÉ FIT
+                  TULIPS FIT
                 </span>
               </div>
 

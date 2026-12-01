@@ -1,6 +1,6 @@
-# Rayé Animations & Micro-Interactions Guide
+# Tulips Animations & Micro-Interactions Guide
 
-This specification defines all animations, transition curves, scroll-triggered choreographies, and state interactions that give **Rayé** its distinctive dynamic feel.
+This specification defines all animations, transition curves, scroll-triggered choreographies, and state interactions that give **Tulips** its distinctive dynamic feel.
 
 ---
 

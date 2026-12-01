@@ -1,4 +1,4 @@
-# Rayé storefront UI audit
+# Tulips storefront UI audit
 
 The goal is to make the existing storefront easier to use from browsing through checkout. This first pass reviews the customer-facing static HTML served by the project. The findings come from source inspection. The local preview was unavailable for a full desktop and mobile walkthrough.
 

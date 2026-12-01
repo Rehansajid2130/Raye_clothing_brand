@@ -8234,8 +8234,8 @@ Error generating stack: ` + e17.message + `
   var re = 3e3;
   var ie = [{ id: `dhaka`, label: `Lahore / Karachi`, note: `1\u20132 working days`, fee: 80 }, { id: `outside`, label: `All Across Pakistan`, note: `3\u20135 working days`, fee: 150 }, { id: `express`, label: `Express, Lahore / Karachi`, note: `Next day before 8 pm`, fee: 250 }];
   var ae = [{ id: `cod`, label: `Cash on delivery`, note: `Pay when it arrives` }, { id: `bkash`, label: `JazzCash`, note: `You\u2019ll get a payment request` }, { id: `nagad`, label: `Easypaisa`, note: `You\u2019ll get a payment request` }, { id: `card`, label: `Card`, note: `Visa, Mastercard, Amex` }];
-  var oe = { RAYE10: { kind: `pct`, value: 10, label: `10% off` }, SALTAIR: { kind: `ship`, value: 0, label: `Free delivery` } };
-  var ce = [{ slug: `stripes-in-35-degrees`, title: `How to wear stripes in 35\xB0C`, tag: `Style notes`, date: `18 Oct 2026`, read: 4, dek: `Three rules for looking sharp when the city is melting.`, cover: u(`journal-heat.jpg`, 38, 1600, 1200), body: [`Dhaka in May does not care about your plans. The trick to looking put-together in real heat is not wearing less; it is wearing the right thing, loosely.`, `Rule one: choose cotton-linen over pure cotton. Linen lets air through and dries fast, and the cotton keeps it from creasing into a paper bag by noon.`, `Rule two: go a size relaxed, not a size up. A boxy cut leaves a gap between shirt and skin, and that gap is your air conditioning.`, `Rule three: let the stripe do the talking. A bold stripe with plain trousers and clean sneakers reads as a decision, not an accident. Leave the patterns at one.`] }, { slug: `inside-the-weave`, title: `Inside the weave: how a Ray\xE9 stripe is made`, tag: `Behind the seams`, date: `2 Oct 2026`, read: 6, dek: `From dyed yarn to finished shirt, in a workshop outside Narayanganj.`, cover: u(`journal-weave.jpg`, 39, 1600, 1200), body: [`Most striped shirts are printed: the colour sits on top of white fabric and fades from the outside in. Ours are yarn-dyed, which means every thread is coloured before it is woven.`, `The stripes are set on the loom one thread at a time. A wide stripe on the Sunday shirt is 48 threads of coral, then 48 of cream, repeated across the width of the cloth.`, `After weaving, each bolt is washed once before cutting, so the shirt you get has already done its shrinking. That is why we can promise a true fit.`, `Then the cut and the sew: double-stitched side seams, a back yoke that sits flat, and buttons fitted by hand. Eleven pairs of hands touch every shirt.`] }, { slug: `one-shirt-five-ways`, title: `One shirt, five ways`, tag: `Style notes`, date: `21 Sep 2026`, read: 3, dek: `The Ink Stripe from Monday to the beach on Saturday.`, cover: u(`journal-five.jpg`, 40, 1600, 1200), body: [`Monday: buttoned up, tucked into pleated trousers. Tuesday: open over a white tee with wide jeans. Wednesday: sleeves rolled twice, worn with shorts for a long lunch.`, `Thursday: thrown over a knit as a light jacket when the AC is winning. Saturday: unbuttoned at the beach, over your swimsuit, with nowhere to be.`, `An oversized cut is what makes this work: it hangs like a shirt when it is closed and like a jacket when it is open.`] }];
+  var oe = { TULIPS10: { kind: `pct`, value: 10, label: `10% off` }, SALTAIR: { kind: `ship`, value: 0, label: `Free delivery` } };
+  var ce = [{ slug: `stripes-in-35-degrees`, title: `How to wear stripes in 35\xB0C`, tag: `Style notes`, date: `18 Oct 2026`, read: 4, dek: `Three rules for looking sharp when the city is melting.`, cover: u(`journal-heat.jpg`, 38, 1600, 1200), body: [`Dhaka in May does not care about your plans. The trick to looking put-together in real heat is not wearing less; it is wearing the right thing, loosely.`, `Rule one: choose cotton-linen over pure cotton. Linen lets air through and dries fast, and the cotton keeps it from creasing into a paper bag by noon.`, `Rule two: go a size relaxed, not a size up. A boxy cut leaves a gap between shirt and skin, and that gap is your air conditioning.`, `Rule three: let the stripe do the talking. A bold stripe with plain trousers and clean sneakers reads as a decision, not an accident. Leave the patterns at one.`] }, { slug: `inside-the-weave`, title: `Inside the weave: how a Tulips stripe is made`, tag: `Behind the seams`, date: `2 Oct 2026`, read: 6, dek: `From dyed yarn to finished shirt, in a workshop outside Narayanganj.`, cover: u(`journal-weave.jpg`, 39, 1600, 1200), body: [`Most striped shirts are printed: the colour sits on top of white fabric and fades from the outside in. Ours are yarn-dyed, which means every thread is coloured before it is woven.`, `The stripes are set on the loom one thread at a time. A wide stripe on the Sunday shirt is 48 threads of coral, then 48 of cream, repeated across the width of the cloth.`, `After weaving, each bolt is washed once before cutting, so the shirt you get has already done its shrinking. That is why we can promise a true fit.`, `Then the cut and the sew: double-stitched side seams, a back yoke that sits flat, and buttons fitted by hand. Eleven pairs of hands touch every shirt.`] }, { slug: `one-shirt-five-ways`, title: `One shirt, five ways`, tag: `Style notes`, date: `21 Sep 2026`, read: 3, dek: `The Ink Stripe from Monday to the beach on Saturday.`, cover: u(`journal-five.jpg`, 40, 1600, 1200), body: [`Monday: buttoned up, tucked into pleated trousers. Tuesday: open over a white tee with wide jeans. Wednesday: sleeves rolled twice, worn with shorts for a long lunch.`, `Thursday: thrown over a knit as a light jacket when the AC is winning. Saturday: unbuttoned at the beach, over your swimsuit, with nowhere to be.`, `An oversized cut is what makes this work: it hangs like a shirt when it is closed and like a jacket when it is open.`] }];
   var de = [[`XS`, 100, 68, 44], [`S`, 106, 70, 46], [`M`, 112, 72, 48], [`L`, 118, 74, 50], [`XL`, 124, 76, 52], [`XXL`, 130, 78, 54]];
   var pe = `raye:admin:v1`;
   var me = { products: y.map((e15) => ({ slug: e15.slug, price: e15.price, stock: { ...e15.stock } })), promos: { ...oe } };
@@ -10010,7 +10010,7 @@ Error generating stack: ` + e17.message + `
       let i3 = r2.find((t4) => t4.slug === e17 && t4.size === n3);
       i3 ? i3.qty++ : r2.push({ slug: e17, size: n3, qty: 1, price: t3.price });
     }
-    let a2 = r2.reduce((e16, t3) => e16 + t3.price * t3.qty, 0), o2 = n2.district === `Dhaka` ? w() < 0.18 ? `express` : `dhaka` : `outside`, s2 = w() < 0.22 ? w() < 0.7 ? `RAYE10` : `SALTAIR` : null, c2 = s2 === `RAYE10` ? Math.round(a2 * 0.1) : 0, l2 = ie.find((e16) => e16.id === o2).fee, d2 = s2 === `SALTAIR` || o2 !== `express` && a2 >= 3e3 ? 0 : l2, f = (C - t2) / ce2, p2 = f < 0.9 ? `new` : f < 2 ? `packing` : f < 4.5 ? `shipped` : w() < 0.06 ? `returned` : `delivered`;
+    let a2 = r2.reduce((e16, t3) => e16 + t3.price * t3.qty, 0), o2 = n2.district === `Dhaka` ? w() < 0.18 ? `express` : `dhaka` : `outside`, s2 = w() < 0.22 ? w() < 0.7 ? `TULIPS10` : `SALTAIR` : null, c2 = s2 === `TULIPS10` ? Math.round(a2 * 0.1) : 0, l2 = ie.find((e16) => e16.id === o2).fee, d2 = s2 === `SALTAIR` || o2 !== `express` && a2 >= 3e3 ? 0 : l2, f = (C - t2) / ce2, p2 = f < 0.9 ? `new` : f < 2 ? `packing` : f < 4.5 ? `shipped` : w() < 0.06 ? `returned` : `delivered`;
     return { id: `RY-${(48211 + e15 * 37) % 1e6}`, t: t2, customer: n2.id, lines: r2, subtotal: a2, discount: c2, shipping: d2, total: a2 - c2 + d2, delivery: o2, payment: T([`cod`, `cod`, `cod`, `bkash`, `bkash`, `nagad`, `card`]), promo: s2, status: p2 };
   }
   var _e2 = (() => {
@@ -10034,12 +10034,12 @@ Error generating stack: ` + e17.message + `
   var A2 = { with: 0.047, without: 0.118 };
   var xe2 = [[`Too big`, 0.41], [`Too small`, 0.29], [`Colour not as pictured`, 0.14], [`Changed my mind`, 0.11], [`Arrived damaged`, 0.05]];
   var j2 = [182, 204, 231, 226, 248, 271, 263, 289, 312, 305, 334, 352];
-  var Se2 = { RAYE10: 318, SALTAIR: 142 };
+  var Se2 = { TULIPS10: 318, SALTAIR: 142 };
   var M2 = { slug: `rust`, batch: 60 };
-  var Ce2 = [{ id: `n1`, icon: `alert`, title: `Rust Bengal is nearly gone`, body: `Size S has 3 left and XXL is sold out.`, t: C - 40 * 6e4, href: `#/products?q=rust` }, { id: `n2`, icon: `return`, title: `Return requested`, body: `A Clay Stripe in L is coming back from Sylhet.`, t: C - 3 * 36e5, href: `#/orders` }, { id: `n3`, icon: `tag`, title: `RAYE10 passed 300 uses`, body: `Your first-order code is your best performer.`, t: C - 26 * 36e5, href: `#/promos` }];
+  var Ce2 = [{ id: `n1`, icon: `alert`, title: `Rust Bengal is nearly gone`, body: `Size S has 3 left and XXL is sold out.`, t: C - 40 * 6e4, href: `#/products?q=rust` }, { id: `n2`, icon: `return`, title: `Return requested`, body: `A Clay Stripe in L is coming back from Sylhet.`, t: C - 3 * 36e5, href: `#/orders` }, { id: `n3`, icon: `tag`, title: `TULIPS10 passed 300 uses`, body: `Your first-order code is your best performer.`, t: C - 26 * 36e5, href: `#/promos` }];
   var we2 = Object.fromEntries(ae.map((e15) => [e15.id, e15.label]));
   var Te2 = Object.fromEntries(ie.map((e15) => [e15.id, e15.label]));
-  var Ee2 = { storeName: `Ray\xE9`, email: `hello@raye.example`, phone: `01700 000 220`, lowStock: 3, cod: true, bkash: true, nagad: true, card: true, notifyOrders: true, notifyStock: true, notifyReturns: false };
+  var Ee2 = { storeName: `Tulips`, email: `hello@tulips.example`, phone: `01700 000 220`, lowStock: 3, cod: true, bkash: true, nagad: true, card: true, notifyOrders: true, notifyStock: true, notifyReturns: false };
   var N2 = /[?&]record\b/.test(location.search);
   function De2() {
     return { status: {}, notes: {}, promoUses: { ...Se2 }, promoAdded: [], settings: { ...Ee2 }, theme: `light`, read: [] };
@@ -10048,7 +10048,7 @@ Error generating stack: ` + e17.message + `
     if (N2) return De2();
     try {
       let e15 = localStorage.getItem(pe);
-      return e15 ? { ...De2(), ...JSON.parse(e15) } : De2();
+      return e15 ? { ...De2(), ...normalizeStoreBrand(JSON.parse(e15)) } : De2();
     } catch {
       return De2();
     }
@@ -10386,7 +10386,7 @@ Error generating stack: ` + e17.message + `
       let t3 = R2(e16.customer);
       return [e16.id, new Date(e16.t).toISOString(), t3?.name ?? ``, t3?.district ?? ``, String(St2(e16)), we2[e16.payment], e16.status, String(e16.total)];
     })], n2 = new Blob([t2.map((e16) => e16.map((e17) => `"${e17.replace(/"/g, `""`)}"`).join(`,`)).join(`
-`)], { type: `text/csv` }), r2 = Object.assign(document.createElement(`a`), { href: URL.createObjectURL(n2), download: `raye-orders.csv` });
+`)], { type: `text/csv` }), r2 = Object.assign(document.createElement(`a`), { href: URL.createObjectURL(n2), download: `tulips-orders.csv` });
     r2.click(), URL.revokeObjectURL(r2.href);
   }
   function wt2({ o: e15, tone: t2, onGrab: n2 }) {
@@ -10569,7 +10569,7 @@ Error generating stack: ` + e17.message + `
           onChange: (showNavbarPromotion) => Ue2({ showNavbarPromotion })
         })]
       }),
-      (0, G.jsx)(`ol`, { className: `ann`, children: RayeData.announcementMessages(P2.settings, c2.find(promo => promo.code === `RAYE10`)).map((e15, t3) => (0, G.jsxs)(`li`, { children: [(0, G.jsx)(`span`, { className: `num`, children: t3 + 1 }), e15] }, e15)) }), (0, G.jsxs)(`a`, { className: `btn btn--ghost btn--sm`, href: `../`, target: `_blank`, rel: `noopener`, children: [(0, G.jsx)(K, { name: `store`, size: 15 }), `See it in the shop`] })] })] }), (0, G.jsx)(Gt2, { open: o2 || !!n2, edit: n2, onClose: () => {
+      (0, G.jsx)(`ol`, { className: `ann`, children: RayeData.announcementMessages(P2.settings, c2.find(promo => promo.code === `TULIPS10`)).map((e15, t3) => (0, G.jsxs)(`li`, { children: [(0, G.jsx)(`span`, { className: `num`, children: t3 + 1 }), e15] }, e15)) }), (0, G.jsxs)(`a`, { className: `btn btn--ghost btn--sm`, href: `../`, target: `_blank`, rel: `noopener`, children: [(0, G.jsx)(K, { name: `store`, size: 15 }), `See it in the shop`] })] })] }), (0, G.jsx)(Gt2, { open: o2 || !!n2, edit: n2, onClose: () => {
       i2(void 0), o2 && S(`promos`);
     } })] });
   }
@@ -10672,7 +10672,7 @@ Error generating stack: ` + e17.message + `
     return (0, g.useLayoutEffect)(() => {
       document.documentElement.dataset.theme = t2.theme;
     }, [t2.theme]), (0, g.useLayoutEffect)(() => {
-      document.title = `${Xt2[e15.page]} \u2014 Ray\xE9 admin`, n2.current && y2(n2.current), scrollTo({ top: 0 }), n2.current?.querySelector(`.head__title`)?.focus({ preventScroll: true });
+      document.title = `${Xt2[e15.page]} \u2014 Tulips admin`, n2.current && y2(n2.current), scrollTo({ top: 0 }), n2.current?.querySelector(`.head__title`)?.focus({ preventScroll: true });
     }, [e15.page]), (0, g.useEffect)(() => {
       document.documentElement.classList.add(`is-ready`);
       let e16 = document.querySelectorAll(`.mesh i`), t3 = v2() ? [] : [...e16].map((e17, t4) => fa.to(e17, { x: t4 % 2 ? -80 : 90, y: t4 ? 60 : -50, duration: 18 + t4 * 4, ease: `sine.inOut`, yoyo: true, repeat: -1 })), n3 = (e17) => {
@@ -10683,7 +10683,7 @@ Error generating stack: ` + e17.message + `
       };
     }, []), (0, G.jsxs)(G.Fragment, { children: [(0, G.jsx)(`a`, { className: `skip`, href: `#main`, onClick: (e16) => {
       e16.preventDefault(), n2.current?.querySelector(`.head__title`)?.focus();
-    }, children: `Skip to content` }), (0, G.jsxs)(`div`, { className: `mesh`, "aria-hidden": `true`, children: [(0, G.jsx)(`i`, { className: `mesh__a` }), (0, G.jsx)(`i`, { className: `mesh__b` }), (0, G.jsx)(`i`, { className: `mesh__c` })] }), (0, G.jsxs)(`div`, { className: `app`, children: [(0, G.jsxs)(`header`, { className: `top`, children: [(0, G.jsxs)(`a`, { className: `brand`, href: `#/overview`, "aria-label": `Ray\xE9 admin \u2014 overview`, children: [(0, G.jsx)(`span`, { className: `brand__mark`, "aria-hidden": `true`, children: `R` }), (0, G.jsxs)(`span`, { className: `brand__name`, children: [`ray\xE9`, (0, G.jsx)(`small`, { children: `admin` })] })] }), (0, G.jsx)(Zt2, { page: e15.page }), (0, G.jsxs)(`div`, { className: `top__tools`, children: [(0, G.jsxs)(`a`, { className: `btn btn--ghost btn--sm top__shop`, href: `../`, children: [(0, G.jsx)(K, { name: `store`, size: 16 }), `View shop`] }), (0, G.jsx)(Qt2, {}), (0, G.jsx)(st2, { label: `Account`, className: `me`, items: [{ label: `View the shop`, icon: `store`, onSelect: () => {
+    }, children: `Skip to content` }), (0, G.jsxs)(`div`, { className: `mesh`, "aria-hidden": `true`, children: [(0, G.jsx)(`i`, { className: `mesh__a` }), (0, G.jsx)(`i`, { className: `mesh__b` }), (0, G.jsx)(`i`, { className: `mesh__c` })] }), (0, G.jsxs)(`div`, { className: `app`, children: [(0, G.jsxs)(`header`, { className: `top`, children: [(0, G.jsxs)(`a`, { className: `brand`, href: `#/overview`, "aria-label": `Tulips admin \u2014 overview`, children: [(0, G.jsx)(`span`, { className: `brand__mark`, "aria-hidden": `true`, children: `T` }), (0, G.jsxs)(`span`, { className: `brand__name`, children: [`Tulips`, (0, G.jsx)(`small`, { children: `admin` })] })] }), (0, G.jsx)(Zt2, { page: e15.page }), (0, G.jsxs)(`div`, { className: `top__tools`, children: [(0, G.jsxs)(`a`, { className: `btn btn--ghost btn--sm top__shop`, href: `../`, children: [(0, G.jsx)(K, { name: `store`, size: 16 }), `View shop`] }), (0, G.jsx)(Qt2, {}), (0, G.jsx)(st2, { label: `Account`, className: `me`, items: [{ label: `View the shop`, icon: `store`, onSelect: () => {
       location.href = `../`;
     } }, { label: `Settings`, icon: `gear`, onSelect: () => S(`settings`) }, `sep`, { label: `Reset demo data`, icon: `undo`, danger: true, onSelect: () => {
       Ke2(), W(`Demo data reset`);

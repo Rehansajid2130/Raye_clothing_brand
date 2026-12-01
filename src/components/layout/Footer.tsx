@@ -12,10 +12,10 @@ export const Footer: React.FC = () => {
               className="font-serif italic font-normal text-[72px] sm:text-[96px] leading-[0.88] text-[#EF5E4B] mb-4 tracking-tight"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
-              Rayé
+              Tulips
             </h2>
             <p className="text-[15px] text-[#F8F4E9]/80 font-medium max-w-[360px] leading-relaxed">
-              Striped shirts for slow, sunny days. Woven and sewn with love in Bangladesh.
+              Eastern Clothing Brand
             </p>
           </div>
 
@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                alert('Thank you for subscribing to Rayé Journal!');
+                alert('Thank you for subscribing to Tulips Journal!');
               }}
               className="relative flex items-center border-b-2 border-[#F8F4E9] pb-2 focus-within:border-[#F7D66D] transition-colors"
             >
@@ -80,10 +80,10 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Column 3: RAYÉ */}
+          {/* Column 3: TULIPS */}
           <div>
             <h3 className="text-[11px] font-black uppercase tracking-[0.14em] text-[#F8F4E9]/50 mb-5">
-              RAYÉ
+              TULIPS
             </h3>
             <ul className="space-y-3 text-[13px] font-semibold text-[#F8F4E9]">
               <li><a href="#story" className="hover:text-[#F7D66D] transition-colors">Our story</a></li>
@@ -109,7 +109,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Row: Legal & Payment Methods */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-bold text-[#F8F4E9]/60">
-          <p>© 2026 RAYÉ. WOVEN & SEWN IN BANGLADESH. ALL RIGHTS RESERVED.</p>
+          <p>© 2026 TULIPS. WOVEN & SEWN IN BANGLADESH. ALL RIGHTS RESERVED.</p>
           <div className="flex items-center gap-3 text-[11px] uppercase tracking-wider text-[#F8F4E9]/80 font-black">
             <span>VISA</span>
             <span>✦</span>

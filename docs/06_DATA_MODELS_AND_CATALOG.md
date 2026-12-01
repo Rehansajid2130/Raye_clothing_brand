@@ -1,4 +1,4 @@
-# Rayé Data Models & Complete Catalog Dataset
+# Tulips Data Models & Complete Catalog Dataset
 
 This document defines the TypeScript schemas and complete mock JSON dataset for all products, customer reviews, sizing profiles, and site announcements seen in the video.
 
@@ -434,7 +434,7 @@ export interface CartItem {
 [
   { "id": "promo-1", "text": "FREE DELIVERY ON ORDERS OVER ৳3,000" },
   { "id": "promo-2", "text": "CASH ON DELIVERY ACROSS BANGLADESH" },
-  { "id": "promo-3", "text": "USE RAYE10 FOR 10% OFF YOUR FIRST ORDER" }
+  { "id": "promo-3", "text": "USE TULIPS10 FOR 10% OFF YOUR FIRST ORDER" }
 ]
 ```
 

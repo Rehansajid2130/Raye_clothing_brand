@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react';
 const PROMOS = [
   'FREE DELIVERY ON ORDERS OVER ৳3,000',
   'CASH ON DELIVERY ACROSS BANGLADESH',
-  'USE RAYE10 FOR 10% OFF YOUR FIRST ORDER',
+  'USE TULIPS10 FOR 10% OFF YOUR FIRST ORDER',
 ];
 
 export const AnnouncementBar: React.FC = () => {

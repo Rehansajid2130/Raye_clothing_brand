@@ -30,6 +30,12 @@
       margin-bottom: 12px;
     }
 
+    .raye-footer .footer-tagline {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
     .raye-footer .newsletter-input-wrap {
       display: flex;
       border-bottom: 2px solid var(--color-cream);

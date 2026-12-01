@@ -137,7 +137,7 @@ const RayeLayout = (() => {
   function setupDialogs() {
     document.body.insertAdjacentHTML('beforeend', `
       <dialog class="raye-dialog raye-menu" id="raye-menu" aria-labelledby="raye-menu-title">
-        <div class="raye-dialog-heading"><h2 id="raye-menu-title">Rayé</h2><button data-close-dialog aria-label="Close menu">×</button></div>
+        <div class="raye-dialog-heading"><h2 id="raye-menu-title">Tulips</h2><button data-close-dialog aria-label="Close menu">×</button></div>
         <nav aria-label="Mobile navigation">
           <button data-open-search>Search shirts</button>
           <a href="shop.html">Shop</a><a href="shop.html?badge=new">New in</a>

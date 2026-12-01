@@ -15,7 +15,7 @@ const RayeHeader = `<div class="raye-chrome">
       </button>
 
       <!-- Brand Mark -->
-      <a href="index.html" class="nav-logo" aria-label="Rayé Home">Rayé</a>
+      <a href="index.html" class="nav-logo" aria-label="Tulips Home">Tulips</a>
     </div>
 
     <!-- Desktop Navigation Links -->
@@ -70,7 +70,8 @@ const RayeFooter = `<footer class="site-footer raye-footer">
     <div class="footer-container">
       <div class="footer-top">
         <div>
-          <h2 class="footer-brand">Rayé</h2>
+          <h2 class="footer-brand">Tulips</h2>
+          <p class="footer-tagline">Eastern Clothing Brand</p>
 
         </div>
 
@@ -105,7 +106,7 @@ const RayeFooter = `<footer class="site-footer raye-footer">
         </div>
 
         <div>
-          <h3 class="footer-col-title">RAYÉ</h3>
+          <h3 class="footer-col-title">TULIPS</h3>
           <div class="footer-col-links">
             <a href="index.html#why-raye">Our story</a>
             <a href="journal.html">Journal</a>
@@ -127,7 +128,7 @@ const RayeFooter = `<footer class="site-footer raye-footer">
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 RAYÉ. MADE WITH LOVE in Pakistan. ALL RIGHTS RESERVED.</span>
+        <span>© 2026 TULIPS. MADE WITH LOVE in Pakistan. ALL RIGHTS RESERVED.</span>
         <span>VISA ✦ MASTERCARD ✦ JAZZCASH ✦ EASYPAISA ✦ RAAST ✦ CASH ON DELIVERY</span>
       </div>
     </div>

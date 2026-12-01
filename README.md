@@ -1,6 +1,6 @@
 <div align="center">
 
-# Rayé · Striped Shirts
+# Tulips · Striped Shirts
 
 <p align="center">
   <em><strong>"12 shirts, all striped. Coastal retro-editorial meets soft neo-brutalism."</strong></em><br>
@@ -16,7 +16,7 @@
 
 <br />
 
-<img src="./images/hero.jpg" alt="Rayé Striped Shirts Campaign Hero" width="100%" style="border-radius: 16px; border: 2px solid #17130F; box-shadow: 6px 6px 0px #17130F;" />
+<img src="./images/hero.jpg" alt="Tulips Striped Shirts Campaign Hero" width="100%" style="border-radius: 16px; border: 2px solid #17130F; box-shadow: 6px 6px 0px #17130F;" />
 
 <br /><br />
 
@@ -28,9 +28,9 @@
 
 ## 🌟 Executive Summary
 
-**Rayé** (*French for "striped"*, pronounced `/ʁɛ.je/`) is an e-commerce flagship concept store focused on a single iconic silhouette: **the unisex relaxed camp-collar striped shirt**. 
+**Tulips** is an e-commerce flagship concept store focused on a single iconic silhouette: **the unisex relaxed camp-collar striped shirt**.
 
-Engineered from 100% yarn-dyed 55% French linen and 45% combed cotton at 140 GSM, Rayé balances breathable tropical comfort with crisp coastal drape. The storefront combines a warm **coastal editorial aesthetic** with **kinetic soft neo-brutalism** — tactile offset box shadows, fluid spring-physics transitions, kinetic photo hover swaps, and an anthropometric size recommendation engine.
+Engineered from 100% yarn-dyed 55% French linen and 45% combed cotton at 140 GSM, Tulips balances breathable tropical comfort with crisp coastal drape. The storefront combines a warm **coastal editorial aesthetic** with **kinetic soft neo-brutalism** — tactile offset box shadows, fluid spring-physics transitions, kinetic photo hover swaps, and an anthropometric size recommendation engine.
 
 ---
 
@@ -104,7 +104,7 @@ Every single page is delivered as a production-grade, standalone HTML5 document 
 | **🏠 Storefront Home** | [`index.html`](./index.html) | Rotating scallop sunburst seal, infinite marquee ticker, *The Edit / 02* catalog preview with **tactile ghost skeleton shimmer loading**, *The Feel / 05* fabric specs, customer polaroids, and limited-drop countdown timer. |
 | **🛍️ Catalog & Shop** | [`shop.html`](./shop.html) | Multi-facet filtering by sleeve (`short`/`long`/`oversized`), 6 color families, 6 sizes, and stock availability with **fluid ghost skeleton shimmer loading**, and instant sort order (`Featured`, `Price Low/High`). |
 | **👕 Product Detail (PDP)** | [`product.html`](./product.html) | Dual gallery stage (Flat vs Model toggle), dynamic swatch selector, instant size pill picker, accordion specs, and the **Anthropometric Mannequin Size Calculator**. |
-| **👜 Shopping Bag** | [`cart.html`](./cart.html) | Dynamic ৳3,000 free-shipping progress tracker, animated quantity stepper `[-] [1] [+]`, promo discount engine (`RAYE10`, `SALTAIR`), and instant checkout redirect. |
+| **👜 Shopping Bag** | [`cart.html`](./cart.html) | Dynamic ৳3,000 free-shipping progress tracker, animated quantity stepper `[-] [1] [+]`, promo discount engine (`TULIPS10`, `SALTAIR`), and instant checkout redirect. |
 | **❤️ Wishlist & Saved** | [`wishlist.html`](./wishlist.html) | Grid of saved shirts with persistent `localStorage` synchronization, one-click heart remove animation, and inline quick-add drawer. |
 | **📖 Brand Story** | [`about.html`](./about.html) | Narayanganj handloom history, the 4-step craft process (Spin, Dye, Weave, Tailor), ethical artisan standards, and workshop photography. |
 | **📰 Editorial Journal** | [`journal.html`](./journal.html) | 3 editorial essays (*"How to wear stripes in 35°C"*, *"Inside the weave"*, *"One shirt, five ways"*) with modal article reader. |
@@ -220,7 +220,7 @@ For developers implementing the store in Next.js, Remix, Shopify Hydrogen, or As
 
 <div align="center">
 
-**Rayé Striped Shirts** · Woven with pride in Narayanganj, Bangladesh.  
+**Tulips Striped Shirts** · Woven with pride in Narayanganj, Bangladesh.
 Crafted with soft neo-brutalist care for modern web standards.
 
 </div>

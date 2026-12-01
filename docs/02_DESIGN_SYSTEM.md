@@ -1,6 +1,6 @@
-# Rayé Design System & Style Guide
+# Tulips Design System & Style Guide
 
-This document defines the exact visual design language, color palette, typography hierarchy, border tokens, shadow specifications, and UI components extracted directly from the reference site for **Rayé**.
+This document defines the exact visual design language, color palette, typography hierarchy, border tokens, shadow specifications, and UI components extracted directly from the reference site for **Tulips**.
 
 ---
 
@@ -386,7 +386,7 @@ This document defines the exact visual design language, color palette, typograph
 - Circular scalloped / starburst SVG emblem.
 - Diameter: ~72px – 80px.
 - Background: `#FFFFFF` or `#FDEEAF` with black border.
-- Text: SVG `<textPath>` curving along circle: `• 2026 • RAYÉ • STRIPES • 2026 • RAYÉ • STRIPES •`.
+- Text: SVG `<textPath>` curving along circle: `• 2026 • TULIPS • STRIPES • 2026 • TULIPS • STRIPES •`.
 - Center: 12-ray sunburst icon in `#EF5E4B` or `#EA8265`.
 - Animation: Continuous 360-degree rotation (20s linear infinite).
 

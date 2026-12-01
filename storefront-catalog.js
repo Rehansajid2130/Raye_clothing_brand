@@ -13,4 +13,21 @@ const RayeCatalog = [
       { id: 'tangerine', slug: 'tangerine', name: 'Tangerine Candy', sleeve: 'oversized', badge: 'NEW', badgeClass: 'badge-new', price: 2790, origPrice: null, rating: 4.6, reviews: 41, colorFamily: 'Yellow', hex: '#FF8C42', sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'], inStock: true }
     ];
 const RayeDefaultStock = {'sunday': '4,9,14,11,6,0', 'lido': '2,6,10,8,5,3', 'harbour': '3,8,12,10,6,2', 'clay': '0,4,7,9,5,2', 'butter': '5,10,13,12,7,4', 'ink': '3,6,9,8,4,2', 'marina': '2,5,6,4,3,1', 'pistachio': '3,7,9,8,5,2', 'rust': '1,3,4,3,2,0', 'seafoam': '4,8,11,9,5,3', 'midnight': '2,6,8,7,4,2', 'tangerine': '2,4,7,6,3,1'};
-if (typeof module !== 'undefined') module.exports = { RayeCatalog, RayeDefaultStock };
+function normalizePromoCode(code) {
+  return code === 'RAYE10' ? 'TULIPS10' : code;
+}
+
+function normalizeStoreBrand(state) {
+  for (const entries of [state.promos, state.promoUses]) {
+    if (!entries || !Object.hasOwn(entries, 'RAYE10')) continue;
+    if (!Object.hasOwn(entries, 'TULIPS10')) entries.TULIPS10 = entries.RAYE10;
+    delete entries.RAYE10;
+  }
+  if (state.promoAdded) state.promoAdded = state.promoAdded.filter(code => code !== 'RAYE10');
+  const settings = state.settings;
+  if (settings?.storeName === 'Rayé' || settings?.storeName === 'Raye') settings.storeName = 'Tulips';
+  if (settings?.email === 'hello@raye.example') settings.email = 'hello@tulips.example';
+  return state;
+}
+
+if (typeof module !== 'undefined') module.exports = { RayeCatalog, RayeDefaultStock, normalizePromoCode, normalizeStoreBrand };

@@ -17,14 +17,12 @@ export const HeroSection: React.FC = () => {
 
           {/* Stacked Display Headline */}
           <h1 className="font-extrabold text-[46px] sm:text-[56px] lg:text-[68px] leading-[0.92] tracking-[-0.03em] text-[#14140C] mb-6">
-            <span className="block">Stripes</span>
-            <span className="block">that</span>
-            <span className="block">walk in</span>
+            <span className="block">Eastern Clothing</span>
             <span
               className="block font-serif italic font-normal text-[52px] sm:text-[64px] lg:text-[76px] mt-1 text-[#14140C]"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
-              first.
+              Brand
             </span>
           </h1>
 
@@ -78,7 +76,7 @@ export const HeroSection: React.FC = () => {
               {/* Top Tag */}
               <div className="relative z-10 flex items-center justify-between w-full">
                 <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EF5E4B] text-white border border-[#14140C]">
-                  RAYÉ EDITORIAL
+                  TULIPS EDITORIAL
                 </span>
                 <span className="text-[11px] font-mono font-bold text-[#14140C]">01 / 12</span>
               </div>

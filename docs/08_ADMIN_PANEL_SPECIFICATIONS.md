@@ -1,12 +1,12 @@
-# Rayé Admin Panel — Architecture & Operational Specifications
+# Tulips Admin Panel — Architecture & Operational Specifications
 
-This document defines the back-office management system for **Rayé** (accessible locally via [`admin.html`](file:///c:/Users/lenovo/Desktop/web2api/raye-store-spec/admin.html) and [`admin/index.html`](file:///c:/Users/lenovo/Desktop/web2api/raye-store-spec/admin/index.html), matching the live reference at `https://demo.codeandchill.store/raye/admin/`).
+This document defines the back-office management system for **Tulips** (accessible locally via [`admin.html`](file:///c:/Users/lenovo/Desktop/web2api/raye-store-spec/admin.html) and [`admin/index.html`](file:///c:/Users/lenovo/Desktop/web2api/raye-store-spec/admin/index.html), matching the live reference at `https://demo.codeandchill.store/raye/admin/`).
 
 ---
 
 ## 1. Executive Summary & Design Archetype
 
-The Rayé Admin is a high-speed, tactile, responsive Single Page Application (SPA) designed to manage daily storefront operations, sales performance, fulfillment pipelines, catalog inventory, customer intelligence, and fit engine insights.
+The Tulips Admin is a high-speed, tactile, responsive Single Page Application (SPA) designed to manage daily storefront operations, sales performance, fulfillment pipelines, catalog inventory, customer intelligence, and fit engine insights.
 
 - **Design Philosophy:** Soft-editorial modernism paired with tactile retro-brutalist accents. Smooth glassmorphic backdrops, pill navigation, pastel stage status indicators, real-time spline chart visualizations, and drag-and-drop Kanban interaction.
 - **Theme Modes:** Native **Light Mode** (airy mist teal `#e4ecea` backdrop) and **Dark Mode** (`#161616` ink backdrop), persistent in `localStorage('raye:admin:v1')`.
@@ -18,7 +18,7 @@ The Rayé Admin is a high-speed, tactile, responsive Single Page Application (SP
 ## 2. Navigation Architecture & Global Shell
 
 ### 2.1 Top Navigation Bar
-- **Brand Identity:** Terracotta rounded square with bold serif `R`, followed by `rayé admin`.
+- **Brand Identity:** Terracotta rounded square with bold serif `R`, followed by `Tulips admin`.
 - **Section Tabs:**
   - `Overview` (`#/overview`)
   - `Orders` (`#/orders`)

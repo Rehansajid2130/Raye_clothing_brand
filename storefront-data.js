@@ -2,7 +2,7 @@ const RayeData = (() => {
   const adminKey = 'raye:admin:v1';
   const ordersKey = 'raye_orders';
   const defaultPromos = {
-    RAYE10: { kind: 'pct', value: 10, label: '10% off', active: true },
+    TULIPS10: { kind: 'pct', value: 10, label: '10% off', active: true },
     SALTAIR: { kind: 'ship', value: 0, label: 'Free delivery', active: true }
   };
   const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
@@ -20,7 +20,7 @@ const RayeData = (() => {
   }
 
   function state() {
-    return liveState ?? read(adminKey, {});
+    return liveState ?? normalizeStoreBrand(read(adminKey, {}));
   }
 
   function product(slug) {
@@ -37,6 +37,7 @@ const RayeData = (() => {
 
   function promo(code) {
     if (!code) return;
+    code = normalizePromoCode(code);
     const overrides = state().promos ?? {};
     const entry = Object.hasOwn(overrides, code) ? overrides[code] :
       Object.hasOwn(defaultPromos, code) ? defaultPromos[code] : undefined;
@@ -47,12 +48,12 @@ const RayeData = (() => {
     const messages = ['Free delivery on standard orders over Rs. 3,000'];
     if (settings?.cod !== false) messages.push('Cash on delivery across Pakistan');
     if (settings?.showNavbarPromotion !== false && code && code.active !== false) {
-      messages.push(`Use RAYE10 for ${code.label.toLowerCase()}`);
+      messages.push(`Use TULIPS10 for ${code.label.toLowerCase()}`);
     }
     return messages;
   }
 
-  function announcements() { return announcementMessages(state().settings, promo('RAYE10')); }
+  function announcements() { return announcementMessages(state().settings, promo('TULIPS10')); }
 
   function saveOrder(order) {
     localStorage.setItem(ordersKey, JSON.stringify([order, ...array(ordersKey).filter(entry => entry.id !== order.id)]));
@@ -79,7 +80,7 @@ const RayeData = (() => {
       if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return;
       const next = await response.json();
       if (next && JSON.stringify(next) !== JSON.stringify(liveState)) {
-        liveState = next;
+        liveState = normalizeStoreBrand(next);
         window.dispatchEvent(new Event('raye:store-change'));
       }
     } catch { /* Static previews can use the same-browser store data. */ }

@@ -1,6 +1,6 @@
-# Rayé Page Specifications & Layout Architecture
+# Tulips Page Specifications & Layout Architecture
 
-This document provides complete structural, responsive, and functional specifications for all pages and global components in the **Rayé** store.
+This document provides complete structural, responsive, and functional specifications for all pages and global components in the **Tulips** store.
 
 ---
 
@@ -13,7 +13,7 @@ This document provides complete structural, responsive, and functional specifica
 - **Content Rotation (Every 4.5 seconds with crossfade / slide animation):**
   1. `FREE DELIVERY ON ORDERS OVER ৳3,000`
   2. `CASH ON DELIVERY ACROSS BANGLADESH`
-  3. `USE RAYE10 FOR 10% OFF YOUR FIRST ORDER`
+  3. `USE TULIPS10 FOR 10% OFF YOUR FIRST ORDER`
 
 ### 1.2 Sticky Navigation Bar
 - **Dimensions:** Height `68px`, sticky at `top-0`, z-index `40`.
@@ -28,7 +28,7 @@ This document provides complete structural, responsive, and functional specifica
     - `Help`
     - *Typography:* 13px, Medium-Bold (`font-medium`), Dark charcoal `#14140C`, hover underlines.
   - **Center Brand Logo:**
-    - *"Rayé"* in elegant serif italic script (`Playfair Display Italic` or SVG mark).
+    - *"Tulips"* in elegant serif italic script (`Playfair Display Italic` or SVG mark).
     - Font size `30px`, color `#14140C`.
     - Click target routes to `/` (Home).
   - **Right Action Buttons (Gap 10px):**
@@ -62,7 +62,7 @@ This document provides complete structural, responsive, and functional specifica
   - **Rotating Sunburst Seal:**
     - Size: `76px × 76px`, z-index `20`.
     - Position: Absolute, centered on split divider line, vertically aligned with CTAs.
-    - Rotating text: `• 2026 • RAYÉ • STRIPES • 2026 • RAYÉ • STRIPES •`.
+    - Rotating text: `• 2026 • TULIPS • STRIPES • 2026 • TULIPS • STRIPES •`.
     - Center graphic: 12-ray sun symbol in coral.
 - **Right Column (Full-Bleed Lifestyle Photo):**
   - Background: Summer coastal sky blue (`#4A90E2`).
@@ -103,10 +103,10 @@ This document provides complete structural, responsive, and functional specifica
 - **Section CTA:**
   - `See all shirts ->` (Centered yellow pill button `#F7D66D` with dark border).
 
-### 2.4 Section 03: "WHY RAYÉ / 03 — Built for slow summers"
+### 2.4 Section 03: "WHY TULIPS / 03 — Built for slow summers"
 - **Grid Layout:** 3-column full-width banner container.
 - **Column 1 (Left - Coral `#E46B63` / `#EF5E4B`):**
-  - Kicker: `WHY RAYÉ / 03`.
+  - Kicker: `WHY TULIPS / 03`.
   - Title: `Built for slow summers.` ("slow" in serif italic script).
   - Squiggle underline flourish.
   - Paragraph: *"A good shirt gets better with every wash. Ours are cut loose, sewn tight, and made to be worn on repeat."*
@@ -241,7 +241,7 @@ This document provides complete structural, responsive, and functional specifica
 
 - **Background:** Deep Jet Black (`#14140C`), Text: Light Ivory (`#F8F4E9`).
 - **Top Row:**
-  - Massive Script Logo: `Rayé` in Terracotta Coral (`#EF5E4B`), 84px serif italic.
+  - Massive Script Logo: `Tulips` in Terracotta Coral (`#EF5E4B`), 84px serif italic.
   - Tagline: *"Striped shirts for slow, sunny days. Woven and sewn in Bangladesh."*
   - Newsletter Signup:
     - Text: `Get the good stuff in your inbox.`
@@ -249,9 +249,9 @@ This document provides complete structural, responsive, and functional specifica
 - **Middle Row (4 Navigation Columns):**
   - **SHOP:** All shirts, Short sleeve, Long sleeve, Oversized, New in.
   - **HELP:** FAQs, Shipping & returns, Size guide, Contact us.
-  - **RAYÉ:** Our story, Journal, My account, Saved shirts.
+  - **TULIPS:** Our story, Journal, My account, Saved shirts.
   - **FOLLOW:** Instagram, TikTok, Pinterest, Facebook.
 - **Bottom Legal & Payment Bar:**
-  - Left: `© 2026 RAYÉ. MADE WITH LOVE IN BANGLADESH. SHOP ADMIN`
+  - Left: `© 2026 TULIPS. MADE WITH LOVE IN BANGLADESH. SHOP ADMIN`
   - Right: `VISA · MASTERCARD · BKASH · NAGAD · CASH ON DELIVERY` (with clean payment gateway logos/badges).
 

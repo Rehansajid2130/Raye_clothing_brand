@@ -1,6 +1,6 @@
-# Rayé Interactive Size Calculator Specification ("Find Your Size")
+# Tulips Interactive Size Calculator Specification ("Find Your Size")
 
-The **"Find Your Size"** modal is the core conversion and UX highlight of the Rayé store. It eliminates size anxiety for cotton-linen relaxed shirts by providing a live, visual body sizing calculator based on height, weight, and personal fit preference.
+The **"Find Your Size"** modal is the core conversion and UX highlight of the Tulips store. It eliminates size anxiety for cotton-linen relaxed shirts by providing a live, visual body sizing calculator based on height, weight, and personal fit preference.
 
 ---
 
@@ -92,7 +92,7 @@ The **"Find Your Size"** modal is the core conversion and UX highlight of the Ra
 
 The sizing logic precisely mirrors the values in the video.
 
-### 3.1 Garment Specifications (Rayé Relaxed Cut)
+### 3.1 Garment Specifications (Tulips Relaxed Cut)
 
 | Size | Garment Chest Width (Full Circumference) | Ideal Body Chest | Ease Built-In |
 | :--- | :--- | :--- | :--- |
@@ -140,7 +140,7 @@ export function calculateShirtSize(
 
   const targetGarmentChest = estimatedChest + targetGarmentEase;
 
-  // 3. Match to Rayé shirt sizes table
+  // 3. Match to Tulips shirt sizes table
   const sizeChart: { size: ShirtSize; garmentChest: number; idealBody: number }[] = [
     { size: 'XS', garmentChest: 100, idealBody: 88 },
     { size: 'S',  garmentChest: 106, idealBody: 91 },

@@ -1,6 +1,6 @@
-# Rayé Step-by-Step Implementation & Engineering Blueprint
+# Tulips Step-by-Step Implementation & Engineering Blueprint
 
-This guide provides an end-to-end implementation roadmap for engineers or AI agents to construct the complete, 100% faithful replica of **Rayé**.
+This guide provides an end-to-end implementation roadmap for engineers or AI agents to build the **Tulips** storefront.
 
 ---
 
@@ -8,8 +8,8 @@ This guide provides an end-to-end implementation roadmap for engineers or AI age
 
 ### 1.1 Scaffold Application
 ```bash
-npx create-next-app@latest raye-store --typescript --tailwind --eslint --app --src-dir --import-alias "@/*"
-cd raye-store
+npx create-next-app@latest tulips-store --typescript --tailwind --eslint --app --src-dir --import-alias "@/*"
+cd tulips-store
 npm install framer-motion lucide-react zustand clsx tailwind-merge canvas-confetti
 npm install -D @types/canvas-confetti
 ```
@@ -97,7 +97,7 @@ export default config;
 ## 2. Directory Architecture
 
 ```text
-raye-store/
+tulips-store/
 ├── public/
 │   ├── images/
 │   │   ├── products/          # Flat-lay and on-model photos
@@ -107,7 +107,7 @@ raye-store/
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx         # Global fonts, metadata, providers
-│   │   ├── page.tsx           # Homepage (Hero, Marquee, Edit 02, Why Rayé, Polaroid, Feel)
+│   │   ├── page.tsx           # Homepage (Hero, Marquee, Edit 02, Why Tulips, Polaroid, Feel)
 │   │   ├── shop/
 │   │   │   └── page.tsx       # Catalog with faceted sidebar & sorting
 │   │   └── product/
@@ -161,7 +161,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const PROMOS = [
   'FREE DELIVERY ON ORDERS OVER ৳3,000',
   'CASH ON DELIVERY ACROSS BANGLADESH',
-  'USE RAYE10 FOR 10% OFF YOUR FIRST ORDER',
+  'USE TULIPS10 FOR 10% OFF YOUR FIRST ORDER',
 ];
 
 export const AnnouncementBar = () => {

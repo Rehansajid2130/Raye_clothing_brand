@@ -2,7 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { randomUUID, timingSafeEqual } = require('node:crypto');
-const { RayeCatalog, RayeDefaultStock } = require('./storefront-catalog.js');
+const { RayeCatalog, RayeDefaultStock, normalizePromoCode, normalizeStoreBrand } = require('./storefront-catalog.js');
 
 const pages = new Set('index shop product cart wishlist about journal help account checkout order activity admin'.split(' '));
 const publicFiles = new Set(['storefront.js', 'storefront.css', 'storefront-templates.js', 'storefront-footer.css',
@@ -18,7 +18,7 @@ const deliveryLabels = { lahore: 'Lahore / Karachi (TCS)', outside: 'All Across 
 const payments = new Map([['Cash on delivery', 'cod'], ['JazzCash', 'bkash'], ['Easypaisa', 'nagad'], ['Credit or Debit Card', 'card']]);
 const statusOptions = new Set(['new', 'packing', 'shipped', 'delivered', 'returned', 'cancelled']);
 const defaults = {
-  RAYE10: { active: true, kind: 'pct', value: 10, label: '10% off' },
+  TULIPS10: { active: true, kind: 'pct', value: 10, label: '10% off' },
   SALTAIR: { active: true, kind: 'ship', value: 0, label: 'Free delivery' }
 };
 
@@ -84,7 +84,7 @@ function placeOrder(state, body) {
     return { id: product.slug, slug: product.slug, name: product.name, size: line.size,
       price: state.price[product.slug] ?? product.price, qty: line.qty };
   });
-  const promo = typeof body.promo === 'string' && /^[A-Z0-9_-]{1,32}$/.test(body.promo) ? body.promo : null;
+  const promo = typeof body.promo === 'string' && /^[A-Z0-9_-]{1,32}$/.test(body.promo) ? normalizePromoCode(body.promo) : null;
   const offer = promo && (Object.hasOwn(state.promos, promo) ? state.promos[promo] : defaults[promo]);
   if (body.promo && !offer?.active) throw problem(409, 'That promo is no longer active. Review your updated total.');
   const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -114,7 +114,8 @@ function updateAdmin(state, change) {
       (state.stock[slug] ??= {})[size] = quantity;
     }
   }
-  for (const [code, offer] of Object.entries(change.promos ?? {})) {
+  for (const [rawCode, offer] of Object.entries(change.promos ?? {})) {
+    const code = normalizePromoCode(rawCode);
     if (!/^[A-Z0-9_-]{1,32}$/.test(code)) throw problem(400, 'Invalid promo code.');
     if (offer === null) { delete state.promos[code]; continue; }
     if (typeof offer?.active !== 'boolean' || !['pct', 'ship'].includes(offer.kind) ||
@@ -135,7 +136,7 @@ function createServer({ file, adminToken }) {
   const emptyState = () => ({ revision: 0, price: {}, stock: {}, promos: {}, status: {}, promoUses: {}, orders: [] });
   let queue = Promise.resolve();
   async function load() {
-    try { return JSON.parse(await fs.readFile(file, 'utf8')); }
+    try { return normalizeStoreBrand(JSON.parse(await fs.readFile(file, 'utf8'))); }
     catch (error) { if (error.code === 'ENOENT') return emptyState(); throw error; }
   }
   function mutate(callback) {
@@ -211,6 +212,6 @@ if (require.main === module) {
   const host = process.env.HOST || '127.0.0.1';
   const file = process.env.RAYE_DATA_FILE || path.join(__dirname, 'tmp', 'raye-store.json');
   createServer({ file, adminToken: process.env.RAYE_ADMIN_TOKEN }).listen(port, host, () => {
-    console.log(`Rayé is listening on http://${host}:${port}/`);
+    console.log(`Tulips is listening on http://${host}:${port}/`);
   });
 }

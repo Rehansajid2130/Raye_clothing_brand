@@ -35,7 +35,7 @@ export const SunburstBadge: React.FC<{ className?: string }> = ({ className = ''
           className="uppercase"
         >
           <textPath href="#textcircle" startOffset="0%">
-            • 2026 • RAYÉ • STRIPES • 2026 • RAYÉ •
+            • 2026 • TULIPS • STRIPES • 2026 • TULIPS •
           </textPath>
         </text>
 
